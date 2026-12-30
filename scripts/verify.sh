@@ -53,6 +53,14 @@ if [[ "$ACTIVE_THEME" == "$THEME_SLUG" ]]; then
 else
   check_fail "thème actif : $ACTIVE_THEME (attendu : $THEME_SLUG)"
 fi
+# Thèmes en trop : le blueprint les copierait sur chaque site.
+KEEP_THEMES="$(php -r '$d=json_decode(file_get_contents($argv[1]),true); echo implode("\n", $d["cleanup"]["delete_default_themes_except"] ?? []);' "$CONFIG_DIR/settings.json")"
+EXTRA_THEMES="$(wpc theme list --status=inactive --field=name | grep -vxF "$KEEP_THEMES" || true)"
+if [[ -z "$EXTRA_THEMES" ]]; then
+  check_ok "aucun thème en trop"
+else
+  check_warn "thèmes en trop : ${EXTRA_THEMES//$'\n'/, } (wp theme delete <thème>)"
+fi
 
 # --- 4. Extensions du lock --------------------------------------------------
 while IFS= read -r slug; do

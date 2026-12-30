@@ -102,10 +102,11 @@ if ( ! empty( $cleanup['delete_sample_content'] ) ) {
 
 if ( ! empty( $cleanup['delete_default_themes_except'] ) ) {
 	$keep   = (array) $cleanup['delete_default_themes_except'];
-	$active = get_stylesheet();
+	$active = array( get_stylesheet(), get_template() );
 	foreach ( wp_get_themes() as $slug => $theme ) {
-		$is_default = 0 === strpos( $slug, 'twentytwenty' ) || 0 === strpos( $slug, 'twenty' );
-		if ( $is_default && ! in_array( $slug, $keep, true ) && $slug !== $active ) {
+		// Les thèmes par défaut ne s'appellent plus tous « twenty… » (Ipsum, avec WordPress 7.2) : l'auteur les identifie.
+		$is_default = 0 === strpos( $slug, 'twenty' ) || 0 === strcasecmp( 'the WordPress team', trim( (string) $theme->get( 'Author' ) ) );
+		if ( $is_default && ! in_array( $slug, $keep, true ) && ! in_array( $slug, $active, true ) ) {
 			WP_CLI::log( "  Suppression thème {$slug}" );
 			if ( ! $dry_run ) {
 				delete_theme( $slug );
