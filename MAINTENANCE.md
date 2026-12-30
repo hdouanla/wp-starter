@@ -55,6 +55,8 @@ Sur un autre poste ou une autre copie du dépôt : `git pull` pour récupérer l
 
 Les traductions ne figurent pas dans le lock : si elles seules ont changé, il n'y a rien à commiter, mais le blueprint est à refaire.
 
+WordPress réclame des traductions pour chaque langue installée, même inutilisée (par exemple `fr_FR`, livrée avec certains WordPress). `install.sh` retire donc les langues qui ne servent ni au site, ni à un compte, ni à Polylang, et `verify.sh` signale celles qui restent. `new-site.sh` n'y touche pas : un site client peut en avoir besoin.
+
 ### Écart « installé X, lock Y » sans mise à jour disponible
 
 C'est le signe qu'une mise à jour a été faite hors de `update.sh`, par exemple dans wp-admin. `/update` n'a alors rien à appliquer et s'arrête. Pour réaligner le lock :

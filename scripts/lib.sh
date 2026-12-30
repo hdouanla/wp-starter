@@ -196,6 +196,36 @@ sync_translations() {
   case "$rc" in 0|2) return "$rc" ;; *) return 1 ;; esac
 }
 
+# Langues installées en trop, une par ligne : ni celle de config/settings.json, ni celle du site, ni
+# celle d'un compte ou de Polylang. WordPress réclame des traductions pour chaque langue installée,
+# même inutilisée. Code de retour non nul si WordPress n'a pas pu répondre.
+extra_languages() {
+  wpc eval-file "$SCRIPTS_DIR/php/extra-languages.php" "$(json_get "$CONFIG_DIR/settings.json" '$d["language"]["locale"]')"
+}
+
+# Désinstalle ces langues (cœur, extensions, thèmes). Retour : 0 plus rien en trop, 1 sinon.
+remove_extra_languages() {
+  local list lang left
+  list="$(extra_languages)" || return 1
+  while IFS= read -r lang; do
+    [[ -z "$lang" ]] && continue
+    # Une commande échoue si la langue n'existe pas pour ce type : seul compte le contrôle final.
+    wpc language core uninstall "$lang" >/dev/null 2>&1 || true
+    wpc language plugin uninstall --all "$lang" >/dev/null 2>&1 || true
+    wpc language theme uninstall --all "$lang" >/dev/null 2>&1 || true
+  done <<<"$list"
+  left="$(extra_languages)" || return 1
+  while IFS= read -r lang; do
+    [[ -z "$lang" ]] && continue
+    if grep -qx "$lang" <<<"$left"; then
+      warn "Langue $lang : désinstallation échouée"
+    else
+      ok "Langue inutilisée retirée : $lang"
+    fi
+  done <<<"$list"
+  [[ -z "$left" ]]
+}
+
 # Copie les skills du dépôt dans <wordpress>/.claude/skills : c'est là qu'on lance Claude Code,
 # et il ne remonte pas les .claude/ parents hors d'un dépôt Git.
 #   copy_skills_to <chemin app/public> [mirror]

@@ -113,6 +113,12 @@ fi
 LOCALE_WANT="$(json_get "$CONFIG_DIR/settings.json" '$d["language"]["locale"]')"
 LOCALE_GOT="$(wpc language core list --status=active --field=language)"
 [[ "$LOCALE_GOT" == "$LOCALE_WANT" ]] && check_ok "langue $LOCALE_GOT" || check_fail "langue $LOCALE_GOT (attendu $LOCALE_WANT)"
+if EXTRA_LANGS="$(extra_languages)"; then
+  [[ -z "$EXTRA_LANGS" ]] && check_ok "aucune langue inutilisée" \
+    || check_warn "langues inutilisées : ${EXTRA_LANGS//$'\n'/, } (wp language core uninstall <langue>, puis plugin et theme avec --all)"
+else
+  check_warn "langues inutilisées : contrôle impossible"
+fi
 rc=0; sync_translations check || rc=$?
 case "$rc" in
   0) ;;

@@ -99,6 +99,13 @@ if (( DRY_RUN )); then
 else
   sync_translations || warn "Traductions incomplètes (voir ci-dessus) : relancer scripts/update.sh"
 fi
+# Langues livrées avec WordPress mais inutilisées : wp-admin réclamerait sans fin leurs traductions.
+if (( DRY_RUN )); then
+  EXTRA_LANGS="$(extra_languages)" || warn "Langues en trop : contrôle impossible"
+  [[ -z "$EXTRA_LANGS" ]] || info "retirerait les langues inutilisées : ${EXTRA_LANGS//$'\n'/, }"
+else
+  remove_extra_languages || warn "Langues inutilisées : nettoyage incomplet (voir wp language core list --status=installed)"
+fi
 
 # --- 4. Réglages -------------------------------------------------------------
 title "Réglages"
