@@ -120,7 +120,7 @@ sync_translations || TRANSLATIONS_OK=0
 if (( VERIFY )); then
   if ! "$SCRIPTS_DIR/verify.sh"; then
     fail "La vérification a échoué. Base d'avant mise à jour : $BACKUP"
-    fail "Restauration : wp db import \"$BACKUP\" puis réinstaller les versions du lock (scripts/install.sh)."
+    fail "Restauration : wp db import \"$BACKUP\" puis remettre les versions du lock (MAINTENANCE.md, « Dépannage »)."
     exit 1
   fi
 fi
