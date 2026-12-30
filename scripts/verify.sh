@@ -80,6 +80,8 @@ while IFS= read -r slug; do
   ver="$(wpc plugin get "$slug" --field=version)"
   if [[ "$want_active" == "1" && "$status" != "active" ]]; then
     check_fail "$name $ver : $status (devrait être actif)"
+  elif [[ "$want_active" != "1" && "$status" == "active" ]]; then
+    check_warn "$name $ver : active, alors que le starter la garde inactive (wp plugin deactivate $slug)"
   elif [[ "$ver" != "$lock_ver" ]]; then
     check_warn "$name : installé $ver, lock $lock_ver (lancer scripts/snapshot.sh ou update.sh)"
   else

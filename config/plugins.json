@@ -1,5 +1,5 @@
 {
-    "$comment": "Liste des extensions du starter, dans l'ordre d'installation. `version` = version épinglée (lock) installée dans le blueprint courant. `source`: wporg = dépôt WordPress.org (install/update automatiques) ; zip = archive déposée dans premium/ (install depuis le zip, update via le mécanisme de licence du fournisseur ou nouveau zip). `update_check`: wporg | license | manual.",
+    "$comment": "Liste des extensions du starter, dans l'ordre d'installation. `version` = version épinglée (lock) installée dans le blueprint courant. `source`: wporg = dépôt WordPress.org (install/update automatiques) ; zip = archive déposée dans premium/ (install depuis le zip, update via le mécanisme de licence du fournisseur ou nouveau zip). `update_check`: wporg | license | manual. `activate`: false = installée mais inactive, à activer site par site.",
     "plugins": [
         {
             "slug": "elementor",
@@ -87,7 +87,7 @@
             "version": "1.9.25",
             "source": "wporg",
             "update_check": "wporg",
-            "activate": true
+            "activate": false
         },
         {
             "slug": "wpvivid-backuprestore",
