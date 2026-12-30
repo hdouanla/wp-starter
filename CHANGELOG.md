@@ -4,6 +4,10 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 
 <!-- nouvelles entrées sous cette ligne (ne pas déplacer : update.sh insère ici) -->
 
+## 2026-12-30
+
+- `.gitattributes` : fins de ligne LF sur tous les systèmes, pour que Git for Windows ne brise pas les scripts
+
 ## 2026.12.2 — 2026-12-30
 
 - WPS Hide Login : installée mais inactive par défaut (elle envoyait `/wp-admin/` et le bouton *WP Admin* de LocalWP vers une page 404). À activer et à configurer sur chaque site après les tests, voir `README.md` ; `verify.sh` signale si elle est active sur le starter

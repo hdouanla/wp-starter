@@ -1,0 +1,3 @@
+# Fins de ligne LF partout : sous Windows, Git peut les convertir en CRLF, ce qui brise les scripts Bash.
+* text=auto eol=lf
+*.zip binary

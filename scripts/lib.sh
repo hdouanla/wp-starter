@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Bibliothèque commune des scripts wp-starter. À sourcer, pas à exécuter.
-# Conçu pour le « Open site shell » de LocalWP (macOS) : `wp` et `php` sont dans le PATH.
+# Conçu pour le « Open site shell » de LocalWP : `wp` et `php` sont dans le PATH.
+# Testé sur macOS (Bash 3.2). Windows (Git Bash) et Linux : pas encore testés.
 
 set -euo pipefail
 
