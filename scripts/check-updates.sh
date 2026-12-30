@@ -19,6 +19,13 @@ else
   title "wp-starter · vérification des mises à jour ($(today))"
   wpc eval-file "$SCRIPTS_DIR/php/check-updates.php" "$CONFIG_DIR/plugins.json" "$CONFIG_DIR/stack.json"
 
+  rc=0; sync_translations check || rc=$?
+  case "$rc" in
+    0) ;;
+    2) warn "Traductions à installer ou à mettre à jour (scripts/update.sh)" ;;
+    *) warn "Traductions : contrôle incomplet (voir ci-dessus)" ;;
+  esac
+
   # Skills Claude Code : commit versionné ici / trunk de WordPress/agent-skills. Sans réseau, on le signale et on continue.
   skills_have="$(cat "$STARTER_ROOT/.claude/skills/.agent-skills-commit" 2>/dev/null || true)"
   skills_trunk="$(GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/WordPress/agent-skills refs/heads/trunk 2>/dev/null | cut -c1-40 || true)"

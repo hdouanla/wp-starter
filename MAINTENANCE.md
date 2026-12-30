@@ -46,6 +46,15 @@ Puis, dans LocalWP : *Save as Blueprint* sur `wp-starter`, et suppression de l'a
 
 Sur un autre poste ou une autre copie du dépôt : `git pull` pour récupérer le lock à jour.
 
+### Traductions
+
+`update.sh` installe les traductions manquantes et met à jour celles du cœur, des extensions et du thème actif à chaque exécution, même si aucune version n'a changé. La langue vient de `config/settings.json` ; les autres langues présentes sur le site ne sont pas touchées. `install.sh` fait la même chose à l'installation, `check-updates.sh` et `verify.sh` signalent ce qui reste à faire.
+
+- « Sans traduction fr_CA : … » est une information : personne n'a publié de traduction dans cette langue pour ces extensions, elles restent en anglais.
+- « échec » ou « non vérifiée » est un vrai problème, souvent le réseau ou la licence Elementor Pro (sa traduction vient d'Elementor, pas de WordPress.org). Le reste de la mise à jour continue : relancer `scripts/update.sh`.
+
+Les traductions ne figurent pas dans le lock : si elles seules ont changé, il n'y a rien à commiter, mais le blueprint est à refaire.
+
 ### Écart « installé X, lock Y » sans mise à jour disponible
 
 C'est le signe qu'une mise à jour a été faite hors de `update.sh`, par exemple dans wp-admin. `/update` n'a alors rien à appliquer et s'arrête. Pour réaligner le lock :
@@ -102,11 +111,11 @@ Les skills sont versionnés dans ce dépôt, et `install.sh` comme `setup-skills
 
 | Script | Rôle |
 |--------|------|
-| `scripts/check-updates.sh [--json]` | Interroge WordPress.org et les updaters tiers ; compare au lock. Ne modifie rien. |
-| `scripts/update.sh [--plugin s] [--core] [--theme]` | Sauvegarde SQL → mises à jour → `verify.sh` → lock → CHANGELOG. |
+| `scripts/check-updates.sh [--json]` | Interroge WordPress.org et les updaters tiers ; compare au lock ; signale les traductions à mettre à jour. N'installe rien. |
+| `scripts/update.sh [--plugin s] [--core] [--theme]` | Sauvegarde SQL → mises à jour → traductions → `verify.sh` → lock → CHANGELOG. |
 | `scripts/snapshot.sh` | Réaligne le lock sur ce qui est installé (après une action manuelle dans wp-admin). |
 | `scripts/setup-skills.sh [--ref trunk] [--local]` | Met à niveau `.claude/skills/` et le recopie dans `app/public/.claude/skills/`. `--local` : recopie seulement. |
-| `scripts/php/*.php` | Logique exécutée dans WordPress via `wp eval-file` (réglages, vérification des mises à jour, snapshot). |
+| `scripts/php/*.php` | Logique exécutée dans WordPress via `wp eval-file` (réglages, vérification des mises à jour, traductions, snapshot). |
 
 `install.sh`, `verify.sh` et `new-site.sh` sont décrits dans le `README.md`.
 

@@ -92,9 +92,13 @@ while IFS= read -r slug; do
   fi
 done < <(plugin_slugs)
 
-# Traductions des extensions et du thème
-(( DRY_RUN )) || { wpc language plugin install --all "$LOCALE" >/dev/null 2>&1 || true; wpc language theme install --all "$LOCALE" >/dev/null 2>&1 || true; }
-ok "traductions $LOCALE installées (quand disponibles)"
+# Traductions du cœur, des extensions et du thème
+title "Traductions"
+if (( DRY_RUN )); then
+  sync_translations dry-run || warn "Traductions : contrôle incomplet (voir ci-dessus)"
+else
+  sync_translations || warn "Traductions incomplètes (voir ci-dessus) : relancer scripts/update.sh"
+fi
 
 # --- 4. Réglages -------------------------------------------------------------
 title "Réglages"

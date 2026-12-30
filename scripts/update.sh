@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Applique les mises à jour (cœur, thème, extensions), vérifie le site, synchronise le lock
-# et ajoute une entrée au CHANGELOG. Sauvegarde la base avant d'agir.
+# Applique les mises à jour (cœur, thème, extensions), puis les traductions, vérifie le site,
+# synchronise le lock et ajoute une entrée au CHANGELOG. Sauvegarde la base avant d'agir.
 #
 # Usage :
 #   scripts/update.sh                 tout ce qui a une mise à jour disponible
@@ -8,6 +8,7 @@
 #   scripts/update.sh --core | --theme
 #   scripts/update.sh --no-verify     saute verify.sh (déconseillé)
 #   scripts/update.sh --no-changelog  ne touche pas au CHANGELOG
+# Les traductions sont traitées à chaque exécution, même si aucune version ne change.
 #
 # Extensions `source: zip` : si un zip plus récent est dans premium/, il est installé par-dessus
 # (wp plugin install --force) ; sinon, la mise à jour passe par l'updater du fournisseur
@@ -51,7 +52,6 @@ if (( DO_CORE )); then
   if wpc core check-update --format=csv | tail -n +2 | grep -q .; then
     wpc core update
     wpc core update-db >/dev/null
-    wpc language core update >/dev/null 2>&1 || true
     UPDATED+=("WordPress $BEFORE_CORE → $(wpc core version)")
     ok "WordPress → $(wpc core version)"
   else
@@ -111,7 +111,12 @@ if (( DO_PLUGINS )); then
   done
 fi
 
-# --- 4. Vérification -------------------------------------------------------
+# --- 4. Traductions --------------------------------------------------------
+title "Traductions"
+TRANSLATIONS_OK=1
+sync_translations || TRANSLATIONS_OK=0
+
+# --- 5. Vérification -------------------------------------------------------
 if (( VERIFY )); then
   if ! "$SCRIPTS_DIR/verify.sh"; then
     fail "La vérification a échoué. Base d'avant mise à jour : $BACKUP"
@@ -120,7 +125,7 @@ if (( VERIFY )); then
   fi
 fi
 
-# --- 5. Lock + CHANGELOG ---------------------------------------------------
+# --- 6. Lock + CHANGELOG ---------------------------------------------------
 title "Synchronisation du lock"
 CHANGES="$(wpc eval-file "$SCRIPTS_DIR/php/snapshot.php" "$CONFIG_DIR/plugins.json" "$CONFIG_DIR/stack.json")"
 echo "$CHANGES"
@@ -140,8 +145,15 @@ fi
 title "Terminé"
 if (( ${#UPDATED[@]} )); then
   printf '  • %s\n' ${UPDATED[@]+"${UPDATED[@]}"}
+fi
+(( TRANSLATIONS_CHANGED == 0 )) || echo "  • traductions installées ou mises à jour : $TRANSLATIONS_CHANGED"
+(( TRANSLATIONS_OK )) || warn "Traductions incomplètes (voir plus haut) : relancer scripts/update.sh"
+if (( ${#UPDATED[@]} )); then
   echo
   info "Prochaine étape : commit, puis LocalWP → Save as Blueprint (remplacer l'ancien)."
-else
+elif (( TRANSLATIONS_CHANGED )); then
+  echo
+  info "Prochaine étape : LocalWP → Save as Blueprint (remplacer l'ancien). Rien à commiter pour les traductions."
+elif (( TRANSLATIONS_OK )); then
   ok "Rien à mettre à jour."
 fi

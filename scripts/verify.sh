@@ -113,6 +113,12 @@ fi
 LOCALE_WANT="$(json_get "$CONFIG_DIR/settings.json" '$d["language"]["locale"]')"
 LOCALE_GOT="$(wpc language core list --status=active --field=language)"
 [[ "$LOCALE_GOT" == "$LOCALE_WANT" ]] && check_ok "langue $LOCALE_GOT" || check_fail "langue $LOCALE_GOT (attendu $LOCALE_WANT)"
+rc=0; sync_translations check || rc=$?
+case "$rc" in
+  0) ;;
+  2) check_warn "traductions $LOCALE_WANT à installer ou à mettre à jour (lancer scripts/update.sh)" ;;
+  *) check_warn "traductions $LOCALE_WANT : contrôle incomplet (voir ci-dessus)" ;;
+esac
 ADMIN_LOGIN="$(json_get "$CONFIG_DIR/settings.json" '$d["admin"]["user_login"]')"
 if wpc user get "$ADMIN_LOGIN" --field=ID >/dev/null 2>&1; then
   check_ok "compte $ADMIN_LOGIN présent"

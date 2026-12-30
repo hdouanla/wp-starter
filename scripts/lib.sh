@@ -171,6 +171,31 @@ premium_zip_for() {
   echo "$best"
 }
 
+# Traductions du cœur, des extensions et du thème, dans la langue de config/settings.json :
+# installe celles qui manquent, puis met à jour les autres.
+#   sync_translations [apply|dry-run|check]   (défaut : apply ; les deux autres n'installent rien)
+# Retour : 0 réussi, 1 échec réel (détaillé à l'écran), 2 traductions à installer ou à mettre à jour
+# (check seulement). Une extension sans traduction dans cette langue n'est pas un échec.
+# TRANSLATIONS_CHANGED : nombre de traductions installées ou mises à jour.
+TRANSLATIONS_CHANGED=0
+sync_translations() {
+  local mode="${1:-apply}" locale out rc=0 level message
+  TRANSLATIONS_CHANGED=0
+  locale="$(json_get "$CONFIG_DIR/settings.json" '$d["language"]["locale"]')"
+  out="$(wpc eval-file "$SCRIPTS_DIR/php/translations.php" "$mode" "$locale" "$CONFIG_DIR/plugins.json")" || rc=$?
+  while IFS=$'\t' read -r level message; do
+    case "$level" in
+      ok)      ok "$message" ;;
+      info)    info "$message" ;;
+      warn)    warn "$message" ;;
+      changed) TRANSLATIONS_CHANGED="$message" ;;
+      "")      ;;
+      *)       echo "$level $message" ;;
+    esac
+  done <<<"$out"
+  case "$rc" in 0|2) return "$rc" ;; *) return 1 ;; esac
+}
+
 # Copie les skills du dépôt dans <wordpress>/.claude/skills : c'est là qu'on lance Claude Code,
 # et il ne remonte pas les .claude/ parents hors d'un dépôt Git.
 #   copy_skills_to <chemin app/public> [mirror]

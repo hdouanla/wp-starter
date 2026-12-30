@@ -17,6 +17,7 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 - WPvivid Backup Plugin 0.9.140 → 0.9.141
 - Novamira 1.12.15 → 2.0.6
 - WordPress 7.1.4 → 7.2
+- Correctif : les traductions du cœur, des extensions et du thème sont installées et mises à jour à chaque `update.sh`, même sans changement de version, et par `install.sh`, dans la langue de `settings.json`. Les échecs et les extensions sans traduction sont signalés au lieu d'un succès systématique ; `verify.sh` et `check-updates.sh` avertissent quand il en reste à mettre à jour
 
 ## 2026-11-09
 
