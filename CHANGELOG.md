@@ -21,6 +21,7 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 - `install.sh` retire les langues inutilisées (ex. `fr_FR`), pour lesquelles wp-admin réclamait des traductions ; `verify.sh` les signale
 - Correctif : `install.sh` ne s'arrête plus avant la fin quand `ADMIN_EMAIL` est déjà utilisé par le compte créé avec le site LocalWP (`repotzadmin` et les skills manquaient) ; ce compte reçoit une adresse neutre. `verify.sh` signale tout administrateur autre que `repotzadmin`
 - Correctif : les nouveaux thèmes par défaut de WordPress qui ne s'appellent pas « twenty… » (Ipsum, livré avec 7.2) sont supprimés par `install.sh` ; `verify.sh` signale tout thème en trop
+- Skills : agent-skills 7374e6f → e6d9f2b (vérification des outils MCP exposés par les abilities, règles plus strictes pour l'annotation `destructive`)
 
 ## 2026-11-09
 
