@@ -129,21 +129,39 @@ else
   ADMIN_NAME="$(json_get "$CONFIG_DIR/settings.json" '$d["admin"]["display_name"]')"
   ADMIN_EMAIL="${ADMIN_EMAIL:-admin@repotz.com}"
   PASS="$(gen_password)"
+  # Le compte créé avec le site LocalWP a souvent déjà ce courriel, et WordPress refuse les doublons.
+  EMAIL_OWNER="$(wpc user get "$ADMIN_EMAIL" --field=user_login 2>/dev/null || true)"
+  [[ "$EMAIL_OWNER" != "$ADMIN_LOGIN" ]] || EMAIL_OWNER=""
   if (( DRY_RUN )); then
+    [[ -z "$EMAIL_OWNER" ]] || info "libérerait $ADMIN_EMAIL, utilisé par le compte $EMAIL_OWNER (adresse neutre à la place)"
     info "créerait/réinitialiserait $ADMIN_LOGIN <$ADMIN_EMAIL>"
-  elif wpc user get "$ADMIN_LOGIN" --field=ID >/dev/null 2>&1; then
-    wpc user update "$ADMIN_LOGIN" --user_pass="$PASS" --user_email="$ADMIN_EMAIL" --role=administrator --display_name="$ADMIN_NAME" >/dev/null
-    ok "$ADMIN_LOGIN existant : mot de passe réinitialisé"
   else
-    wpc user create "$ADMIN_LOGIN" "$ADMIN_EMAIL" --role=administrator --user_pass="$PASS" --display_name="$ADMIN_NAME" >/dev/null
-    ok "$ADMIN_LOGIN créé"
+    if [[ -n "$EMAIL_OWNER" ]]; then
+      if wpc user update "$EMAIL_OWNER" --user_email="$EMAIL_OWNER@wp-starter.invalid" --skip-email >/dev/null; then
+        warn "$ADMIN_EMAIL était utilisé par le compte $EMAIL_OWNER : remplacé par $EMAIL_OWNER@wp-starter.invalid"
+      else
+        warn "$ADMIN_EMAIL est utilisé par le compte $EMAIL_OWNER et n'a pas pu être libéré"
+      fi
+    fi
+    # Un échec ici n'arrête pas l'installation : les étapes suivantes n'en dépendent pas.
+    ADMIN_DONE=""
+    if wpc user get "$ADMIN_LOGIN" --field=ID >/dev/null 2>&1; then
+      wpc user update "$ADMIN_LOGIN" --user_pass="$PASS" --user_email="$ADMIN_EMAIL" --role=administrator --display_name="$ADMIN_NAME" >/dev/null \
+        && ADMIN_DONE="$ADMIN_LOGIN existant : mot de passe réinitialisé"
+    else
+      wpc user create "$ADMIN_LOGIN" "$ADMIN_EMAIL" --role=administrator --user_pass="$PASS" --display_name="$ADMIN_NAME" >/dev/null \
+        && ADMIN_DONE="$ADMIN_LOGIN créé"
+    fi
+    if [[ -n "$ADMIN_DONE" ]]; then
+      ok "$ADMIN_DONE"
+      echo
+      echo "   ${C_BOLD}Identifiant :${C_RESET} $ADMIN_LOGIN"
+      echo "   ${C_BOLD}Mot de passe :${C_RESET} $PASS"
+      echo "   (affiché une seule fois — le noter dans le gestionnaire de mots de passe)"
+    else
+      fail "$ADMIN_LOGIN : création ou réinitialisation échouée (voir ci-dessus), relancer scripts/install.sh après correction"
+    fi
   fi
-  (( DRY_RUN )) || {
-    echo
-    echo "   ${C_BOLD}Identifiant :${C_RESET} $ADMIN_LOGIN"
-    echo "   ${C_BOLD}Mot de passe :${C_RESET} $PASS"
-    echo "   (affiché une seule fois — le noter dans le gestionnaire de mots de passe)"
-  }
 fi
 
 # Barre d'outils masquée sur le site pour tous les comptes existants (réglage propre à chaque compte).

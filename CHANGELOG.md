@@ -19,6 +19,7 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 - WordPress 7.1.4 → 7.2
 - Correctif : les traductions du cœur, des extensions et du thème sont installées et mises à jour à chaque `update.sh`, même sans changement de version, et par `install.sh`, dans la langue de `settings.json`. Les échecs et les extensions sans traduction sont signalés au lieu d'un succès systématique ; `verify.sh` et `check-updates.sh` avertissent quand il en reste à mettre à jour
 - `install.sh` retire les langues inutilisées (ex. `fr_FR`), pour lesquelles wp-admin réclamait des traductions ; `verify.sh` les signale
+- Correctif : `install.sh` ne s'arrête plus avant la fin quand `ADMIN_EMAIL` est déjà utilisé par le compte créé avec le site LocalWP (`repotzadmin` et les skills manquaient) ; ce compte reçoit une adresse neutre. `verify.sh` signale tout administrateur autre que `repotzadmin`
 
 ## 2026-11-09
 

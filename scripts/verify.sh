@@ -134,7 +134,12 @@ if wpc user get "$ADMIN_LOGIN" --field=ID >/dev/null 2>&1; then
     check_warn "barre d'outils affichée sur le site pour $ADMIN_LOGIN (wp user meta update $ADMIN_LOGIN show_admin_bar_front false)"
   fi
 else
-  check_warn "compte $ADMIN_LOGIN absent"
+  check_warn "compte $ADMIN_LOGIN absent (scripts/install.sh)"
+fi
+# Tout autre administrateur se retrouverait, avec son mot de passe, sur chaque site créé depuis le blueprint.
+OTHER_ADMINS="$(wpc user list --role=administrator --field=user_login | grep -vx "$ADMIN_LOGIN" || true)"
+if [[ -n "$OTHER_ADMINS" ]]; then
+  check_warn "autres administrateurs : ${OTHER_ADMINS//$'\n'/, } (à supprimer avant le blueprint, une fois connecté avec $ADMIN_LOGIN)"
 fi
 
 # --- 6. Réponse HTTP --------------------------------------------------------
