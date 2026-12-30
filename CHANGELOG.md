@@ -4,36 +4,27 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 
 <!-- nouvelles entrées sous cette ligne (ne pas déplacer : update.sh insère ici) -->
 
-## 2026-12-30
+## 2026.12 — 2026-12-30
 
-- Elementor 4.4.0 → 4.4.6
-- Elementor Pro 4.4.0 → 4.4.5
+- Elementor 4.3.6 → 4.4.6
+- Elementor Pro 4.3.3 → 4.4.5
 - Yoast SEO 28.8 → 29.1
 - Header Footer Code Manager 1.1.46 → 1.1.47
-- Polylang 3.9.2 → 3.9.3
+- Polylang 3.9.1 → 3.9.3
 - Connect Polylang for Elementor 2.5.5 → 2.6.0
 - Disable Comments 2.9.1 → 2.9.3
-- WPS Hide Login 1.9.19 → 1.9.25
-- WPvivid Backup Plugin 0.9.140 → 0.9.141
-- Novamira 1.12.15 → 2.0.6
+- WPvivid Backup Plugin 0.9.139 → 0.9.141
+- Novamira 1.12.14 → 2.0.6
 - WordPress 7.1.4 → 7.2
+- Ajout : Site Offline 1.5.7 (activé, mode maintenance éteint par défaut)
+- Ajout : WPS Hide Login 1.9.25 (activé ; la connexion passe par `/login/`, `/wp-login.php` répond 404 — adresse à personnaliser sur chaque site client)
+- `verify.sh` contrôle l'adresse de connexion réelle (`wp_login_url()`) plutôt que `/wp-login.php`
+- Skills copiés dans `app/public/.claude/skills/` du starter, donc embarqués par le blueprint : un site créé depuis le blueprint les a sans attendre `new-site.sh`. Copie faite par `install.sh` et `setup-skills.sh` (nouvelle option `--local` : recopie sans téléchargement), contrôlée par `verify.sh`
 - Correctif : les traductions du cœur, des extensions et du thème sont installées et mises à jour à chaque `update.sh`, même sans changement de version, et par `install.sh`, dans la langue de `settings.json`. Les échecs et les extensions sans traduction sont signalés au lieu d'un succès systématique ; `verify.sh` et `check-updates.sh` avertissent quand il en reste à mettre à jour
 - `install.sh` retire les langues inutilisées (ex. `fr_FR`), pour lesquelles wp-admin réclamait des traductions ; `verify.sh` les signale
 - Correctif : `install.sh` ne s'arrête plus avant la fin quand `ADMIN_EMAIL` est déjà utilisé par le compte créé avec le site LocalWP (`repotzadmin` et les skills manquaient) ; ce compte reçoit une adresse neutre. `verify.sh` signale tout administrateur autre que `repotzadmin`
 - Correctif : les nouveaux thèmes par défaut de WordPress qui ne s'appellent pas « twenty… » (Ipsum, livré avec 7.2) sont supprimés par `install.sh` ; `verify.sh` signale tout thème en trop
 - Skills : agent-skills 7374e6f → e6d9f2b (vérification des outils MCP exposés par les abilities, règles plus strictes pour l'annotation `destructive`)
-
-## 2026-11-09
-
-- Elementor 4.3.6 → 4.4.0
-- Elementor Pro 4.3.3 → 4.4.0
-- Polylang 3.9.1 → 3.9.2
-- WPvivid Backup Plugin 0.9.139 → 0.9.140
-- Novamira 1.12.14 → 1.12.15
-- Ajout : Site Offline 1.5.7 (activé, mode maintenance éteint par défaut)
-- Ajout : WPS Hide Login 1.9.19 (activé ; la connexion passe par `/login/`, `/wp-login.php` répond 404 — adresse à personnaliser sur chaque site client)
-- `verify.sh` contrôle l'adresse de connexion réelle (`wp_login_url()`) plutôt que `/wp-login.php`
-- Skills copiés dans `app/public/.claude/skills/` du starter, donc embarqués par le blueprint : un site créé depuis le blueprint les a sans attendre `new-site.sh`. Copie faite par `install.sh` et `setup-skills.sh` (nouvelle option `--local` : recopie sans téléchargement), contrôlée par `verify.sh`
 
 ## 2026.11.3 — 2026-11-06
 
