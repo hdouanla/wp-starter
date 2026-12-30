@@ -4,6 +4,20 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 
 <!-- nouvelles entrées sous cette ligne (ne pas déplacer : update.sh insère ici) -->
 
+## 2026-12-30
+
+- Elementor 4.4.0 → 4.4.6
+- Elementor Pro 4.4.0 → 4.4.5
+- Yoast SEO 28.8 → 29.1
+- Header Footer Code Manager 1.1.46 → 1.1.47
+- Polylang 3.9.2 → 3.9.3
+- Connect Polylang for Elementor 2.5.5 → 2.6.0
+- Disable Comments 2.9.1 → 2.9.3
+- WPS Hide Login 1.9.19 → 1.9.25
+- WPvivid Backup Plugin 0.9.140 → 0.9.141
+- Novamira 1.12.15 → 2.0.6
+- WordPress 7.1.4 → 7.2
+
 ## 2026-11-09
 
 - Elementor 4.3.6 → 4.4.0
