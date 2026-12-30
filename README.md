@@ -1,110 +1,211 @@
 # wp-starter
 
-Package de démarrage WordPress de **RepOtz** pour [LocalWP](https://localwp.com) (macOS).
+Un point de départ WordPress prêt à l'emploi pour [LocalWP](https://localwp.com), sur Mac, par **RepOtz**.
 
-Un site LocalWP `wp-starter` sert de modèle vivant ; ce dépôt le décrit (extensions épinglées, réglages, scripts, procédures Claude Code) ; LocalWP le fige en **blueprint** à partir duquel chaque site client est créé en un clic.
+Vous installez le starter **une seule fois** sur votre ordinateur. Vous en faites ensuite un modèle, que LocalWP appelle un **blueprint**. Chaque nouveau site client part de ce modèle, avec les extensions et les réglages déjà en place.
 
+| Je veux… | Aller à |
+|---|---|
+| Installer le starter pour la première fois | [1. Installer le starter](#1-installer-le-starter-une-seule-fois) |
+| Créer un site pour un client | [2. Créer un site client](#2-créer-un-site-client) |
+| Mettre un site client en ligne | [3. Avant la mise en ligne](#3-avant-la-mise-en-ligne) |
+| Passer à une nouvelle version du starter | [Mises à jour](#mises-à-jour) |
+| Régler un problème | [Dépannage](#dépannage) |
+
+## 1. Installer le starter (une seule fois)
+
+### Avant de commencer
+
+- [ ] Un Mac avec [LocalWP](https://localwp.com) installé.
+- [ ] Git. Pour vérifier, taper `git --version` dans le Terminal : macOS propose de l'installer s'il manque.
+- [ ] Le zip d'**Elementor Pro** (payant), téléchargé depuis [votre compte Elementor](https://my.elementor.com/subscriptions/), et sa licence.
+- [ ] Le zip de **Novamira** (gratuit), téléchargé depuis [novamira.ai](https://novamira.ai/) uniquement.
+
+Ne décompressez pas les zips et ne les renommez pas. Safari peut les décompresser tout seul : dans ce cas, décochez Safari → Réglages → Général → « Ouvrir automatiquement les fichiers “fiables” », puis téléchargez-les de nouveau.
+
+### Étape 1 : créer le site dans LocalWP
+
+1. Dans LocalWP, créer un nouveau site (*Create a new site*).
+2. Le nommer exactement **`wp-starter`**.
+3. Choisir l'environnement **Custom** : PHP **8.2.x**, **nginx**, **MySQL 8**.
+4. Choisir un identifiant et un mot de passe temporaires : ce compte sera supprimé à l'étape 5. Ne pas cocher *multisite*.
+
+### Étape 2 : télécharger le starter
+
+Dans LocalWP, sur le site `wp-starter`, cliquer sur ***Open site shell***. Un Terminal s'ouvre : **toutes les commandes de cette page se tapent dans cette fenêtre**, pas dans un Terminal ordinaire.
+
+```bash
+cd ~/Local\ Sites/wp-starter
+git clone https://github.com/hdouanla/wp-starter.git starter
+cd starter
+cp .env.example .env
+open -e .env
 ```
-                 scripts/install.sh                Save as Blueprint              New site from blueprint
-Site LocalWP vierge ───────────────▶ site wp-starter ──────────────────▶ blueprint ──────────────────────▶ site client
-                                                                                                              │
-                                                                                              scripts/new-site.sh
+
+Le fichier `.env` s'ouvre dans TextEdit. Remplacer `admin@repotz.com` par **votre courriel** à la ligne `ADMIN_EMAIL=`, enregistrer et fermer.
+
+### Étape 3 : ajouter les deux zips
+
+```bash
+open premium
 ```
 
-## Contenu du starter
+Le dossier `premium` s'ouvre dans le Finder : y glisser les zips d'Elementor Pro et de Novamira. En garder une copie ailleurs, car ils ne sont pas sauvegardés avec le starter.
 
-| Composant | Détail |
-|-----------|--------|
-| WordPress | version épinglée dans `config/stack.json`, langue `fr_CA`, fuseau `America/Toronto` |
-| Thème | Hello Elementor (+ Twenty Twenty-Five conservé comme filet de sécurité) |
-| Extensions | Elementor, Elementor Pro*, Yoast SEO, Header Footer Code Manager, Polylang, Connect Polylang for Elementor, Classic Editor, Disable Comments, Site Offline, WPS Hide Login (installée mais inactive, à activer sur chaque site après les tests), WPvivid Backup, Novamira** — versions dans `config/plugins.json` |
-| Réglages | permaliens `/%postname%/`, commentaires fermés, non indexé (`blog_public = 0`), contenu d'exemple supprimé, Elementor sans couleurs/polices par défaut, upload SVG — détail dans `config/settings.json`. Mises à jour automatiques du cœur coupées sur le starter seulement |
-| Compte | `repotzadmin`, mot de passe généré et affiché une seule fois. Barre d'outils masquée sur le site (« Show Toolbar when viewing site » décoché) pour les comptes existants à l'installation |
-| Contenu | aucun (pages, menus et langues Polylang se font par site) |
+### Étape 4 : lancer l'installation
 
-\* Payant, licence requise ; zip téléchargé depuis le compte Elementor : [my.elementor.com](https://my.elementor.com/subscriptions/).
-\*\* Gratuit, mais distribué uniquement sur le site officiel [novamira.ai](https://novamira.ai/) (pas sur WordPress.org).
-Les deux sont des zips à déposer dans `premium/`.
+```bash
+scripts/install.sh
+```
 
-## Prérequis
+À la fin de la section « Compte administrateur », le script affiche l'identifiant `repotzadmin` et son mot de passe. **Notez ce mot de passe tout de suite : il n'est affiché qu'une fois.**
 
-- macOS, LocalWP installé, Git.
-- [Claude Code](https://claude.com/claude-code) pour les procédures `/install`, `/verify` et `/new-site` (optionnel : les scripts fonctionnent seuls).
-- Les zips Elementor Pro et Novamira, et la licence Elementor Pro.
+S'il manque un zip, l'installation continue sans cette extension. Ajoutez le zip dans `premium`, puis relancez avec `scripts/install.sh --skip-admin` pour garder le même mot de passe.
 
-## 1. Installation initiale (une seule fois)
+### Étape 5 : terminer dans WordPress
 
-1. **Créer le site dans LocalWP** : *Create a new site* → *Custom* → nom `wp-starter`, environnement **Custom** : PHP 8.2.x, nginx, MySQL 8. Identifiants WordPress temporaires (ils seront remplacés). Ne pas cocher « Advanced → multisite ».
-2. **Cloner ce dépôt à côté de `app/`, pas dedans** (`wp-starter/starter`, et non `wp-starter/app/starter`) :
-   ```bash
-   cd ~/Local\ Sites/wp-starter
-   git clone https://github.com/hdouanla/wp-starter.git starter
-   cd starter
-   cp .env.example .env        # puis renseigner ADMIN_EMAIL
-   ```
-3. **Déposer les zips premium** dans `starter/premium/` tels que téléchargés : pas besoin de les renommer, les scripts lisent l'extension et sa version dans le zip. Ils sont ignorés par Git : garder une copie ailleurs, car supprimer `starter/` ou le site les efface. Sans zip, l'installation continue sans l'extension ; relancer `scripts/install.sh` après le dépôt.
-4. **Ouvrir le shell du site** : dans LocalWP, site `wp-starter` → *Open site shell* (le Terminal s'ouvre dans `app/public` avec `wp` et `php` disponibles), puis :
-   ```bash
-   cd ~/Local\ Sites/wp-starter/starter
-   scripts/install.sh
-   ```
-   Si des erreurs PHP s'affichent (Herd, Homebrew), voir « Dépannage ». Noter le mot de passe affiché. Avec Claude Code : `claude` puis `/install` fait la même chose avec un dry-run préalable.
-5. **Dans wp-admin** : se connecter avec `repotzadmin`, puis supprimer le compte créé avec le site LocalWP (Utilisateurs), sinon il serait copié avec son mot de passe sur chaque site client. S'il utilisait `ADMIN_EMAIL`, `install.sh` lui a donné une adresse neutre pour attribuer la bonne à `repotzadmin`. Dans LocalWP, choisir aussi `repotzadmin` dans *One-click admin* : le bouton *WP Admin* vise encore le compte supprimé. Ensuite, activer la licence Elementor Pro (Elementor → Licence). Novamira n'a pas de licence à activer en version gratuite. Vérifier Elementor → Réglages → Général.
-6. **Vérifier** : `scripts/verify.sh`, toujours depuis le shell du site et la racine du dépôt. Résultat attendu : `Aucune erreur`. Un avertissement « installé X, lock Y » signale seulement une version différente de celle du lock, souvent parce qu'un zip ou WordPress est plus récent. Il ne bloque rien : voir « Mises à jour » avant de lancer les commandes qu'il suggère.
-7. **Figer** : LocalWP → site `wp-starter` → menu ⋯ → *Save as Blueprint* → nom `wp-starter 2026.12.2`, soit la dernière version du `CHANGELOG.md`. Un seul blueprint à conserver à la fois.
+1. Ouvrir `/wp-admin/` et se connecter avec **`repotzadmin`**.
+2. Dans **Utilisateurs**, supprimer le compte temporaire de l'étape 1. Sinon, il serait copié avec son mot de passe sur chaque site client.
+3. Dans LocalWP, sur le site `wp-starter`, choisir `repotzadmin` dans ***One-click admin***.
+4. Dans **Elementor → Licence**, activer la licence Elementor Pro. Novamira n'en demande pas en version gratuite.
+
+### Étape 6 : vérifier
+
+```bash
+scripts/verify.sh
+```
+
+La dernière ligne doit commencer par **`✓ Aucune erreur`**.
+
+- Une ligne `✗` est une erreur : la régler avant de continuer (voir [Dépannage](#dépannage)).
+- Une ligne `!` est un avertissement : elle ne bloque rien. « installé X, lock Y » veut dire que votre version diffère de celle prévue, souvent parce qu'un zip ou WordPress est plus récent. Rien à corriger.
+
+### Étape 7 : enregistrer le modèle
+
+Dans LocalWP, menu du site `wp-starter` (⋯ ou clic droit) → ***Save as Blueprint*** → nom : `wp-starter 2026.12.2`.
+
+**Le starter est prêt.** Gardez le site `wp-starter` et son dossier : ils servent à créer les sites clients.
 
 ## 2. Créer un site client
 
-1. LocalWP → *Create a new site* → *Create from a Blueprint* → choisir le blueprint `wp-starter` → nom du site. LocalWP copie les fichiers et la base et remplace l'URL.
-2. *Open site shell* du **nouveau** site, puis :
-   ```bash
-   bash ~/Local\ Sites/wp-starter/starter/scripts/new-site.sh --name "Nom du client" --email contact@client.com
-   ```
-   Nouveau mot de passe admin, nom du site, courriel, caches purgés, sessions héritées invalidées, mises à jour automatiques du cœur rétablies, `.env` et `.git` retirés de la copie `starter/` du site (skills et scripts conservés). Le blueprint embarque déjà les skills dans `app/public/.claude/skills/` ; le script les recopie d'abord depuis le dépôt, pour les avoir à jour (Claude Code, lancé depuis `app/public`, ne les trouve pas plus haut hors d'un dépôt Git) et crée `<site>/CLAUDE.md` s'il n'existe pas ; cette étape passe avant les commandes WordPress, pour qu'une erreur WP-CLI ne l'empêche pas. Pour un site déjà créé sans ces outils : `bash ~/Local\ Sites/wp-starter/starter/scripts/new-site.sh --claude-only --path ~/Local\ Sites/<site>/app/public` (fichiers seulement, ne touche pas à WordPress). Le script refuse de s'exécuter sur le starter lui-même.
-3. **Réactiver la licence Elementor Pro** pour ce site : la licence copiée du blueprint est liée à l'adresse du starter, d'où le message *License mismatch* dans wp-admin. Utiliser le bouton de ce message, ou Elementor → Licence. À refaire si l'adresse du site change à la mise en ligne. Ne pas le faire sur un site de test jetable.
-4. Suite habituelle : langues Polylang, JSON-LD (`config/snippets/hfcm-jsonld-organisation.html` complété puis collé dans HFCM), intégration des maquettes via Novamira. `blog_public` reste à 0 jusqu'à la mise en ligne.
-5. **Après les tests, avant la mise en ligne : cacher la page de connexion.** WPS Hide Login est installée mais inactive, pour que `/wp-admin/` et le bouton *WP Admin* de LocalWP fonctionnent normalement pendant le travail.
+### Étape 1 : créer le site
+
+Dans LocalWP : *Create a new site* → *Create from a Blueprint* → choisir `wp-starter` → donner un nom au site.
+
+### Étape 2 : le personnaliser
+
+Cliquer sur *Open site shell* du **nouveau** site (pas celui de `wp-starter`), puis lancer cette commande avec le nom et le courriel du client :
+
+```bash
+bash ~/Local\ Sites/wp-starter/starter/scripts/new-site.sh --name "Nom du client" --email contact@client.com
+```
+
+Le script affiche un **nouveau mot de passe** pour `repotzadmin`, propre à ce site. Le noter tout de suite. Sans `--email`, le courriel de votre fichier `.env` est utilisé.
+
+### Étape 3 : réactiver Elementor Pro
+
+Dans wp-admin, le message ***License mismatch*** est normal : la licence copiée est liée à l'adresse du starter. Cliquer sur le bouton de ce message, ou passer par **Elementor → Licence**.
+
+Ne pas le faire sur un simple site de test : la licence peut limiter le nombre de sites.
+
+### Étape 4 : construire le site
+
+- **Langues** : lancer l'assistant de Polylang si le site est bilingue.
+- **SEO** : faire la première configuration de Yoast. Son alerte sur les robots bloqués est normale jusqu'à la mise en ligne.
+- **Données structurées** : compléter `config/snippets/hfcm-jsonld-organisation.html`, puis coller le résultat dans HFCM.
+- **Maquettes** : les intégrer avec Novamira.
+
+## 3. Avant la mise en ligne
+
+Une fois les tests terminés :
+
+1. **Autoriser les moteurs de recherche** : Réglages → Lecture, décocher la case qui demande aux moteurs de recherche de ne pas indexer le site.
+2. **Cacher la page de connexion** avec WPS Hide Login, déjà installée mais inactive pour ne pas gêner les tests :
    - Extensions → activer **WPS Hide Login**.
-   - Réglages → Général, section WPS Hide Login en bas de page : remplacer l'adresse par défaut `login` par une adresse propre au client, difficile à deviner, puis enregistrer.
-   - Noter la nouvelle adresse dans le gestionnaire de mots de passe et la transmettre au client.
-   - La tester en navigation privée **avant** de se déconnecter. `/wp-login.php` et `/wp-admin/` mènent alors à une page 404 pour un visiteur non connecté : c'est voulu.
+   - Réglages → Général, tout en bas : remplacer `login` par une adresse propre au client, difficile à deviner, puis enregistrer.
+   - Noter cette adresse et la transmettre au client.
+   - L'essayer en navigation privée **avant** de se déconnecter. L'ancienne adresse mène alors à une page 404 : c'est voulu.
+3. **Vérifier la licence Elementor Pro** après le passage à l'adresse finale : la réactiver si *License mismatch* réapparaît.
 
 ## Mises à jour
 
-Les mises à jour du starter sont assurées par RepOtz, qui vérifie les versions avant de les publier dans ce dépôt. **Ne pas mettre à jour le site `wp-starter` soi-même**, ni par le bouton de wp-admin, ni par `scripts/update.sh` ou `/update` : wp-admin peut annoncer des mises à jour, c'est normal. Les modifications locales font diverger votre copie du dépôt et peuvent bloquer le prochain `git pull`.
+**Ne mettez pas à jour le site `wp-starter` vous-même**, ni dans wp-admin, ni avec `scripts/update.sh` ou `/update`. RepOtz vérifie les nouvelles versions, puis les publie ici. Si wp-admin annonce des mises à jour sur ce site, c'est normal.
 
 Pour passer à une nouvelle version du starter :
 
-1. `git pull` dans `starter/`.
-2. Reprendre le §1 sur un site LocalWP vierge, puis remplacer l'ancien blueprint. `install.sh` ne change pas les extensions déjà installées : relancé sur le même site, il ne les met pas à niveau.
+1. Mettre de côté vos zips et votre fichier `.env`.
+2. Supprimer le site `wp-starter` dans LocalWP, puis refaire la [partie 1](#1-installer-le-starter-une-seule-fois) avec des zips à jour. Relancer `install.sh` sur l'ancien site ne suffit pas : il ne change pas les extensions déjà installées.
+3. Tester un site créé avec le nouveau blueprint, puis supprimer l'ancien blueprint.
 
-Les sites déjà créés ne changent pas : le blueprint ne sert qu'aux prochains. Les sites clients ne sont pas concernés par cette règle : ils gardent leurs mises à jour automatiques du cœur.
-
-## Contribuer
-
-Une mise à jour ou une correction à proposer ? Les PR sont les bienvenues : voir « Proposer un changement » dans [`MAINTENANCE.md`](MAINTENANCE.md), qui décrit aussi le cycle de maintenance complet.
-
-## Scripts
-
-| Script | Rôle |
-|--------|------|
-| `scripts/install.sh [--dry-run] [--skip-admin]` | Installation complète et idempotente sur un site vierge. |
-| `scripts/verify.sh [--quick]` | Contrôles : extensions, thème, réglages, checksums du cœur, écart du cœur avec le lock, mises à jour automatiques coupées, HTTP 200 sans erreur fatale. Code 1 si erreur. |
-| `scripts/new-site.sh --name … [--email] [--locale] [--path]` | Personnalise un site créé depuis le blueprint. `--claude-only` : pose seulement les skills et le `CLAUDE.md` du site. |
-
-Tous les scripts localisent le WordPress automatiquement : `../app/public` par rapport au dépôt, ou `WP_PATH` dans `.env`, ou le répertoire courant pour `new-site.sh`.
+**Vos sites clients ne changent pas.** Ils se mettent à jour séparément, comme n'importe quel site WordPress.
 
 ## Dépannage
 
-- **« Commande requise introuvable : wp »** → lancer depuis *Open site shell* de LocalWP, pas depuis un Terminal ordinaire.
-- **`Failed loading … opcache.so`, `Xdebug requires Zend Engine API`, `Module "imagick" is already loaded`** → un autre PHP (Herd, Homebrew…) passe devant celui de LocalWP, parce que le `~/.zshrc` modifie le `PATH` à l'ouverture du shell. Les scripts du dépôt redonnent eux-mêmes la priorité au PHP de LocalWP ; pour une commande `wp` lancée à la main, il faut le faire dans le shell :
-  ```bash
-  export PATH="$HOME/Library/Application Support/Local/lightning-services/php-8.2.29+0/bin/darwin-arm64/bin:$PATH"
-  php -v    # doit afficher la version de PHP du site
-  ```
-  Adapter `php-8.2.29+0` à la version du site. Ne pas retirer Herd du `~/.zshrc` si d'autres projets l'utilisent.
-- **« PHP affiche des messages parasites »** → le PHP trouvé n'est pas celui de LocalWP : relancer depuis *Open site shell*.
-- **« WordPress introuvable »** → le dépôt n'est pas dans `~/Local Sites/wp-starter/starter/`. S'il a été cloné dans `app/` : `cd ~/Local\ Sites/wp-starter && mv app/starter starter && cd starter`. Pour un autre emplacement voulu, définir `WP_PATH` dans `.env`.
-- **`/wp-admin/` mène à une page 404** → WPS Hide Login est active et vous n'êtes pas connecté : passer par l'adresse choisie (`/login/` par défaut). Adresse oubliée : `wp option get whl_page`, ou `wp plugin deactivate wps-hide-login` pour retrouver `/wp-login.php`.
-- **`verify.sh` : HTTP injoignable** → démarrer le site dans LocalWP (bouton *Start site*).
-- **Avertissement « mises à jour automatiques du cœur actives »** → `wp config set WP_AUTO_UPDATE_CORE false --raw` sur le starter. Ne pas le faire sur un site client.
+| Message ou problème | Solution |
+|---|---|
+| `Commande requise introuvable : wp` | Vous êtes dans un Terminal ordinaire. Utiliser *Open site shell* dans LocalWP. |
+| `no such file or directory: scripts/…` | Revenir dans le bon dossier : `cd ~/Local\ Sites/wp-starter/starter` |
+| `WordPress introuvable` | Le dossier `starter` doit être à côté de `app`, pas dedans. S'il est dans `app` : `cd ~/Local\ Sites/wp-starter && mv app/starter starter && cd starter` |
+| `HTTP injoignable` | Le site est arrêté : le démarrer dans LocalWP (*Start site*). |
+| `/wp-admin/` mène à une page 404 | WPS Hide Login est active. Passer par l'adresse choisie (`/login/` par défaut). Adresse oubliée : `wp option get whl_page`, ou `wp plugin deactivate wps-hide-login` pour revenir à la connexion habituelle. |
+| Le bouton *WP Admin* ne connecte pas | Choisir `repotzadmin` dans *One-click admin*, dans LocalWP. |
+| Mot de passe `repotzadmin` perdu | Dans le shell du site : `wp user update repotzadmin --prompt=user_pass` |
+| `mises à jour automatiques du cœur actives` | Sur `wp-starter` seulement, jamais sur un site client : `wp config set WP_AUTO_UPDATE_CORE false --raw` |
+| `PHP affiche des messages parasites`, `Failed loading … opcache.so`, `Xdebug requires Zend Engine API`, `Module "imagick" is already loaded` | Un autre PHP (Herd, Homebrew) passe avant celui de LocalWP : voir ci-dessous. |
+
+### Un autre PHP prend la place de celui de LocalWP
+
+Fermer la fenêtre, puis rouvrir *Open site shell* : c'est nécessaire aussi après un changement de version de PHP dans LocalWP. Les scripts choisissent normalement le bon PHP eux-mêmes.
+
+Pour une commande `wp` tapée à la main, lister les versions installées, puis mettre celle du site en premier :
+
+```bash
+ls ~/Library/Application\ Support/Local/lightning-services | grep php
+export PATH="$HOME/Library/Application Support/Local/lightning-services/<dossier php>/bin/darwin-arm64/bin:$PATH"
+php -v
+```
+
+Remplacer `<dossier php>` par le nom affiché, par exemple `php-8.2.29+0`. Sur un Mac Intel, le dossier `darwin-arm64` porte un autre nom. Inutile de désinstaller Herd.
+
+## Référence
+
+### Contenu du starter
+
+| Composant | Détail |
+|-----------|--------|
+| WordPress | français du Canada (`fr_CA`), fuseau de Toronto |
+| Thème | Hello Elementor, avec Twenty Twenty-Five en secours |
+| Extensions actives | Elementor, Elementor Pro, Yoast SEO, Header Footer Code Manager (HFCM), Polylang, Connect Polylang for Elementor, Classic Editor, Disable Comments, Site Offline, WPvivid Backup, Novamira |
+| Extension inactive | WPS Hide Login, à activer avant la mise en ligne |
+| Réglages | permaliens `/%postname%/`, commentaires fermés, site non indexé, contenu d'exemple supprimé, Elementor sans couleurs ni polices par défaut, upload SVG autorisé |
+| Compte | `repotzadmin`, avec un mot de passe généré ; barre d'outils masquée sur le site |
+| Contenu | aucun : pages, menus et langues se font sur chaque site |
+
+Les versions exactes sont dans `config/plugins.json` et `config/stack.json`, les réglages dans `config/settings.json`.
+
+### Scripts
+
+| Script | Rôle |
+|--------|------|
+| `scripts/install.sh [--dry-run] [--skip-admin]` | Installe le starter. `--dry-run` : montre ce qui serait fait. `--skip-admin` : ne touche pas au compte `repotzadmin`. |
+| `scripts/verify.sh [--quick]` | Contrôle le site sans rien modifier. `--quick` : saute le contrôle des fichiers de WordPress. |
+| `scripts/new-site.sh --name … [--email …] [--locale …] [--path …]` | Personnalise un site client. Refuse de s'exécuter sur `wp-starter`. |
+| `scripts/new-site.sh --claude-only [--path …]` | Ajoute seulement les outils Claude Code à un site existant, sans toucher à WordPress. |
+
+`new-site.sh` change aussi le nom du site, vide les caches, déconnecte les anciennes sessions, rétablit les mises à jour automatiques de WordPress et retire `.env` et `.git` de la copie du starter héritée du blueprint.
+
+Si votre WordPress est ailleurs que dans `~/Local Sites/wp-starter/app/public`, indiquer son chemin avec `WP_PATH` dans `.env`.
+
+### Avec Claude Code (facultatif)
+
+Les scripts fonctionnent seuls. Si vous utilisez [Claude Code](https://claude.com/claude-code), lancez `claude` depuis le dossier `starter` :
+
+- `/install` : installe le starter, après vous avoir montré ce qui sera fait ;
+- `/verify` : contrôle le site et propose les corrections ;
+- `/new-site` : personnalise un site client.
+
+Chaque site client reçoit aussi un fichier `CLAUDE.md` et des skills WordPress, pour travailler dessus avec Claude Code.
+
+## Contribuer
+
+Une correction ou une amélioration à proposer ? Voir « Proposer un changement » dans [`MAINTENANCE.md`](MAINTENANCE.md), qui décrit aussi la maintenance du starter.
