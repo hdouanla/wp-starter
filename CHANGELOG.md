@@ -6,6 +6,7 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 
 ## 2026-12-30
 
+- `README.md` : instructions pour Windows (Git Bash) et Linux, pas encore testées sur ces systèmes
 - `.gitattributes` : fins de ligne LF sur tous les systèmes, pour que Git for Windows ne brise pas les scripts
 
 ## 2026.12.2 — 2026-12-30

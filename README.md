@@ -1,6 +1,8 @@
 # wp-starter
 
-Un point de départ WordPress prêt à l'emploi pour [LocalWP](https://localwp.com), sur Mac, par **RepOtz**.
+Un point de départ WordPress prêt à l'emploi pour [LocalWP](https://localwp.com), par **RepOtz**.
+
+> **Mac** : testé. **Windows et Linux** : instructions fournies, mais **pas encore testées**. Si une étape bloque, [signalez-le](https://github.com/hdouanla/wp-starter/issues) en précisant votre système et le message affiché.
 
 Vous installez le starter **une seule fois** sur votre ordinateur. Vous en faites ensuite un modèle, que LocalWP appelle un **blueprint**. Chaque nouveau site client part de ce modèle, avec les extensions et les réglages déjà en place.
 
@@ -16,12 +18,18 @@ Vous installez le starter **une seule fois** sur votre ordinateur. Vous en faite
 
 ### Avant de commencer
 
-- [ ] Un Mac avec [LocalWP](https://localwp.com) installé.
-- [ ] Git. Pour vérifier, taper `git --version` dans le Terminal : macOS propose de l'installer s'il manque.
+- [ ] [LocalWP](https://localwp.com) installé.
+- [ ] Git, selon votre système (voir le tableau ci-dessous).
 - [ ] Le zip d'**Elementor Pro** (payant), téléchargé depuis [votre compte Elementor](https://my.elementor.com/subscriptions/), et sa licence.
 - [ ] Le zip de **Novamira** (gratuit), téléchargé depuis [novamira.ai](https://novamira.ai/) uniquement.
 
-Ne décompressez pas les zips et ne les renommez pas. Safari peut les décompresser tout seul : dans ce cas, décochez Safari → Réglages → Général → « Ouvrir automatiquement les fichiers “fiables” », puis téléchargez-les de nouveau.
+| Système | Préparer Git |
+|---|---|
+| **Mac** | Taper `git --version` dans le Terminal : macOS propose de l'installer s'il manque. |
+| **Windows** | Installer [Git for Windows](https://git-scm.com/downloads/win) dans le dossier proposé par défaut, puis redémarrer LocalWP. Dans les préférences de LocalWP, choisir **Git Bash** comme terminal. Les scripts ne fonctionnent ni dans l'invite de commandes ni dans PowerShell. |
+| **Linux** | Installer `git`, `unzip` et `curl`. Sur Ubuntu ou Debian : `sudo apt install git unzip curl` |
+
+Ne décompressez pas les zips et ne les renommez pas. Sur Mac, Safari peut les décompresser tout seul : dans ce cas, décochez Safari → Réglages → Général → « Ouvrir automatiquement les fichiers “fiables” », puis téléchargez-les de nouveau.
 
 ### Étape 1 : créer le site dans LocalWP
 
@@ -32,25 +40,36 @@ Ne décompressez pas les zips et ne les renommez pas. Safari peut les décompres
 
 ### Étape 2 : télécharger le starter
 
-Dans LocalWP, sur le site `wp-starter`, cliquer sur ***Open site shell***. Un Terminal s'ouvre : **toutes les commandes de cette page se tapent dans cette fenêtre**, pas dans un Terminal ordinaire.
+Dans LocalWP, sur le site `wp-starter`, cliquer sur ***Open site shell***. Un terminal s'ouvre (Git Bash sous Windows) : **toutes les commandes de cette page se tapent dans cette fenêtre**, pas dans un terminal ordinaire.
 
 ```bash
 cd ~/Local\ Sites/wp-starter
 git clone https://github.com/hdouanla/wp-starter.git starter
 cd starter
 cp .env.example .env
-open -e .env
 ```
 
-Le fichier `.env` s'ouvre dans TextEdit. Remplacer `admin@repotz.com` par **votre courriel** à la ligne `ADMIN_EMAIL=`, enregistrer et fermer.
+Ouvrir ensuite le fichier `.env` :
+
+| Système | Commande |
+|---|---|
+| **Mac** | `open -e .env` |
+| **Windows** | `notepad .env` |
+| **Linux** | `nano .env` (enregistrer : Ctrl+O puis Entrée ; quitter : Ctrl+X) |
+
+Remplacer `admin@repotz.com` par **votre courriel** à la ligne `ADMIN_EMAIL=`, enregistrer et fermer.
 
 ### Étape 3 : ajouter les deux zips
 
-```bash
-open premium
-```
+Ouvrir le dossier `premium` :
 
-Le dossier `premium` s'ouvre dans le Finder : y glisser les zips d'Elementor Pro et de Novamira. En garder une copie ailleurs, car ils ne sont pas sauvegardés avec le starter.
+| Système | Commande |
+|---|---|
+| **Mac** | `open premium` |
+| **Windows** | `explorer premium` |
+| **Linux** | `xdg-open premium` |
+
+Y glisser les zips d'Elementor Pro et de Novamira. En garder une copie ailleurs, car ils ne sont pas sauvegardés avec le starter.
 
 ### Étape 4 : lancer l'installation
 
@@ -143,7 +162,10 @@ Pour passer à une nouvelle version du starter :
 
 | Message ou problème | Solution |
 |---|---|
-| `Commande requise introuvable : wp` | Vous êtes dans un Terminal ordinaire. Utiliser *Open site shell* dans LocalWP. |
+| `Commande requise introuvable : wp` | Vous êtes dans un terminal ordinaire. Utiliser *Open site shell* dans LocalWP. |
+| Windows : `'scripts' n'est pas reconnu…`, ou `cp` et `~` ne fonctionnent pas | Ce n'est pas Git Bash. Le choisir comme terminal dans les préférences de LocalWP, puis rouvrir *Open site shell*. |
+| Windows : LocalWP ne propose pas Git Bash | Réinstaller Git for Windows dans son dossier par défaut (`C:\Program Files\Git`), puis redémarrer LocalWP. |
+| Windows : `$'\r': command not found` | Les fins de ligne ont été converties. Mettre de côté `.env` et les zips, supprimer le dossier `starter`, puis refaire l'étape 2. |
 | `no such file or directory: scripts/…` | Revenir dans le bon dossier : `cd ~/Local\ Sites/wp-starter/starter` |
 | `WordPress introuvable` | Le dossier `starter` doit être à côté de `app`, pas dedans. S'il est dans `app` : `cd ~/Local\ Sites/wp-starter && mv app/starter starter && cd starter` |
 | `HTTP injoignable` | Le site est arrêté : le démarrer dans LocalWP (*Start site*). |
@@ -157,7 +179,7 @@ Pour passer à une nouvelle version du starter :
 
 Fermer la fenêtre, puis rouvrir *Open site shell* : c'est nécessaire aussi après un changement de version de PHP dans LocalWP. Les scripts choisissent normalement le bon PHP eux-mêmes.
 
-Pour une commande `wp` tapée à la main, lister les versions installées, puis mettre celle du site en premier :
+Pour une commande `wp` tapée à la main **sur Mac**, lister les versions installées, puis mettre celle du site en premier :
 
 ```bash
 ls ~/Library/Application\ Support/Local/lightning-services | grep php
