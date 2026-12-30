@@ -123,7 +123,13 @@ Les skills sont versionnés dans ce dépôt, et `install.sh` comme `setup-skills
 
 ## Dépannage
 
-- **Mise à jour ratée** → `update.sh` a exporté la base dans `reports/db-before-update-*.sql` : `wp db import <fichier>`, puis `scripts/install.sh` réinstalle les versions du lock.
+- **Mise à jour ratée** → `update.sh` a exporté la base dans `reports/db-before-update-*.sql` : `wp db import <fichier>`, puis remettre à la main les versions du lock, que `update.sh` n'a pas modifié si la vérification a échoué. `scripts/install.sh` ne le fait pas : il n'installe que ce qui manque et ignore ce qui est déjà en place, même dans une autre version.
+  - Extension WordPress.org : `wp plugin install <slug> --version=<version du lock> --force`
+  - Elementor Pro, Novamira : `wp plugin install <zip de l'ancienne version> --force`
+  - Thème : `wp theme install hello-elementor --version=<version du lock> --force`
+  - Cœur : `wp core update --version=<version du lock> --force`
+
+  Terminer par `scripts/verify.sh`, qui signale tout écart restant avec le lock.
 - **Elementor Pro « vérifier chez le fournisseur »** dans `check-updates.sh` → licence non activée sur le starter : l'activer dans wp-admin (Elementor → Licence), ou gérer par zip.
 - **Novamira « vérifier chez le fournisseur »** → normal si son updater ne signale rien : l'extension n'est pas sur WordPress.org. Télécharger la nouvelle version sur novamira.ai et passer par `premium/`.
 
