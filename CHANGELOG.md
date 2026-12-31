@@ -6,8 +6,9 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 
 ## 2026-12-30
 
+- Nouveau : package `wp-starter-<version>.zip` à importer dans LocalWP, sans Git ni Terminal. Il ne contient pas Elementor Pro, que chacun ajoute avec sa licence. Fabriqué par `scripts/package.sh`, publié avec chaque version par `/release`
 - `new-site.sh` renouvelle les clés de sécurité de `wp-config.php` (elles étaient communes à tous les sites d'un même blueprint), signale les autres administrateurs et n'impose plus `admin@repotz.com` quand aucun courriel n'est fourni
-- `README.md` : instructions pour Windows (Git Bash) et Linux, pas encore testées sur ces systèmes
+- `README.md` : installation par le package ; l'installation à partir du dépôt passe dans `MAINTENANCE.md`. Instructions pour Windows (Git Bash) et Linux, pas encore testées sur ces systèmes
 - `.gitattributes` : fins de ligne LF sur tous les systèmes, pour que Git for Windows ne brise pas les scripts
 
 ## 2026.12.2 — 2026-12-30

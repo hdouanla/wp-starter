@@ -20,6 +20,97 @@ WordPress.org ──▶ /update ou scripts/update.sh ──▶ site wp-starter �
                      config/*.json + CHANGELOG (Git)
 ```
 
+## Installer le starter à partir du dépôt
+
+Pour maintenir le starter ou proposer un changement, il faut un site relié à Git, avec les scripts. Pour seulement créer des sites clients, le package décrit dans le `README.md` suffit.
+
+### Avant de commencer
+
+- [ ] [LocalWP](https://localwp.com) installé.
+- [ ] Git, selon votre système (voir le tableau ci-dessous).
+- [ ] Le zip d'**Elementor Pro** (payant), téléchargé depuis [votre compte Elementor](https://my.elementor.com/subscriptions/), et sa licence.
+- [ ] Le zip de **Novamira** (gratuit), téléchargé depuis [novamira.ai](https://novamira.ai/) uniquement.
+
+| Système | Préparer Git |
+|---|---|
+| **Mac** | Taper `git --version` dans le Terminal : macOS propose de l'installer s'il manque. |
+| **Windows** | Installer [Git for Windows](https://git-scm.com/downloads/win) dans le dossier proposé par défaut, puis redémarrer LocalWP. Dans les préférences de LocalWP, choisir **Git Bash** comme terminal. Les scripts ne fonctionnent ni dans l'invite de commandes ni dans PowerShell. |
+| **Linux** | Installer `git`, `unzip` et `curl`. Sur Ubuntu ou Debian : `sudo apt install git unzip curl` |
+
+Ne décompressez pas les zips et ne les renommez pas. Sur Mac, Safari peut les décompresser tout seul : dans ce cas, décochez Safari → Réglages → Général → « Ouvrir automatiquement les fichiers “fiables” », puis téléchargez-les de nouveau.
+
+### Étape 1 : créer le site dans LocalWP
+
+1. Dans LocalWP, créer un nouveau site (*Create a new site*).
+2. Le nommer exactement **`wp-starter`**.
+3. Choisir l'environnement **Custom** : PHP **8.2.x**, **nginx**, **MySQL 8**.
+4. Choisir un identifiant et un mot de passe temporaires : ce compte sera supprimé à l'étape 5. Ne pas cocher *multisite*.
+
+### Étape 2 : télécharger le starter
+
+Dans LocalWP, sur le site `wp-starter`, cliquer sur ***Open site shell***. Un terminal s'ouvre (Git Bash sous Windows) : **toutes les commandes de cette page se tapent dans cette fenêtre**, pas dans un terminal ordinaire.
+
+```bash
+cd ~/Local\ Sites/wp-starter
+git clone https://github.com/hdouanla/wp-starter.git starter
+cd starter
+cp .env.example .env
+```
+
+Ouvrir ensuite le fichier `.env` :
+
+| Système | Commande |
+|---|---|
+| **Mac** | `open -e .env` |
+| **Windows** | `notepad .env` |
+| **Linux** | `nano .env` (enregistrer : Ctrl+O puis Entrée ; quitter : Ctrl+X) |
+
+Remplacer `admin@repotz.com` par **votre courriel** à la ligne `ADMIN_EMAIL=`, enregistrer et fermer.
+
+### Étape 3 : ajouter les deux zips
+
+Ouvrir le dossier `premium` :
+
+| Système | Commande |
+|---|---|
+| **Mac** | `open premium` |
+| **Windows** | `explorer premium` |
+| **Linux** | `xdg-open premium` |
+
+Y glisser les zips d'Elementor Pro et de Novamira. En garder une copie ailleurs, car ils ne sont pas sauvegardés avec le starter.
+
+### Étape 4 : lancer l'installation
+
+```bash
+scripts/install.sh
+```
+
+À la fin de la section « Compte administrateur », le script affiche l'identifiant `repotzadmin` et son mot de passe. **Notez ce mot de passe tout de suite : il n'est affiché qu'une fois.**
+
+S'il manque un zip, l'installation continue sans cette extension. Ajoutez le zip dans `premium`, puis relancez avec `scripts/install.sh --skip-admin` pour garder le même mot de passe.
+
+### Étape 5 : terminer dans WordPress
+
+1. Ouvrir `/wp-admin/` et se connecter avec **`repotzadmin`**.
+2. Dans **Utilisateurs**, supprimer le compte temporaire de l'étape 1. Sinon, il serait copié avec son mot de passe sur chaque site client.
+3. Dans LocalWP, sur le site `wp-starter`, choisir `repotzadmin` dans ***One-click admin***.
+4. Dans **Elementor → Licence**, activer la licence Elementor Pro. Novamira n'en demande pas en version gratuite.
+
+### Étape 6 : vérifier
+
+```bash
+scripts/verify.sh
+```
+
+La dernière ligne doit commencer par **`✓ Aucune erreur`**.
+
+- Une ligne `✗` est une erreur : la régler avant de continuer (voir « Dépannage » ci-dessous et dans le `README.md`).
+- Une ligne `!` est un avertissement. **« autres administrateurs » est à régler avant le blueprint** : ce compte et son mot de passe seraient copiés sur chaque site client. Les autres ne bloquent rien. « installé X, lock Y » veut dire que votre version diffère de celle prévue, souvent parce qu'un zip ou WordPress est plus récent. Rien à corriger.
+
+### Étape 7 : enregistrer le modèle
+
+Dans LocalWP, menu du site `wp-starter` (⋯ ou clic droit) → ***Save as Blueprint*** → nom : `wp-starter <version>`.
+
 ## Mettre à jour (mensuel ou avant un nouveau projet)
 
 **Toujours mettre à jour par `scripts/update.sh` ou `/update`, jamais par le bouton de wp-admin.** Le script sauvegarde la base, vérifie le site et écrit les nouvelles versions dans le lock, ce qui permet au dépôt, au blueprint et au site de rester alignés.
@@ -109,6 +200,17 @@ Les skills sont versionnés dans ce dépôt, et `install.sh` comme `setup-skills
 - Blueprint LocalWP nommé pareil : `wp-starter 2026.11`. Un seul blueprint conservé à la fois ; les fichiers vivent dans `~/Library/Application Support/Local/blueprints/` et peuvent être sauvegardés ailleurs si besoin.
 - `CHANGELOG.md` relie les deux : chaque version liste les changements de versions d'extensions, les ajouts/retraits et les réglages.
 
+## Package à importer
+
+`scripts/package.sh` fabrique `reports/wp-starter-<version>.zip`, le site prêt à importer dans LocalWP que le `README.md` propose. Il le construit à neuf, à partir du dernier commit et du lock, avec une base temporaire : rien ne vient de la base du site `wp-starter`.
+
+- **Sans Elementor Pro** : il est payant, chacun ajoute son zip. Novamira est inclus, sa licence AGPL-3.0 le permet.
+- **Sans clés de sécurité** : WordPress génère les siennes au premier usage.
+- **Mot de passe inconnu** de `repotzadmin` : on entre par *WP Admin* (*One-click admin*) dans LocalWP.
+- Le script refuse de créer le zip si une version diffère du lock, ou s'il y trouve un `.env`, un dépôt Git, le courriel, une licence ou un chemin de l'ordinateur.
+
+**Toujours importer le zip dans LocalWP avant de le publier.** Ne jamais publier un blueprint à la place : il contient Elementor Pro, sa licence et vos comptes.
+
 ## Scripts de maintenance
 
 | Script | Rôle |
@@ -116,10 +218,12 @@ Les skills sont versionnés dans ce dépôt, et `install.sh` comme `setup-skills
 | `scripts/check-updates.sh [--json]` | Interroge WordPress.org et les updaters tiers ; compare au lock ; signale les traductions à mettre à jour. N'installe rien. |
 | `scripts/update.sh [--plugin s] [--core] [--theme]` | Sauvegarde SQL → mises à jour → traductions → `verify.sh` → lock → CHANGELOG. |
 | `scripts/snapshot.sh` | Réaligne le lock sur ce qui est installé (après une action manuelle dans wp-admin). |
+| `scripts/install.sh [--dry-run] [--skip-admin]` | Installe le starter sur un site vierge. `--dry-run` : montre ce qui serait fait. `--skip-admin` : ne touche pas au compte `repotzadmin`. |
+| `scripts/package.sh [--version X]` | Fabrique le package à importer (voir « Package à importer »). |
 | `scripts/setup-skills.sh [--ref trunk] [--local]` | Met à niveau `.claude/skills/` et le recopie dans `app/public/.claude/skills/`. `--local` : recopie seulement. |
 | `scripts/php/*.php` | Logique exécutée dans WordPress via `wp eval-file` (réglages, vérification des mises à jour, traductions, snapshot). |
 
-`install.sh`, `verify.sh` et `new-site.sh` sont décrits dans le `README.md`.
+`verify.sh` et `new-site.sh` sont décrits dans le `README.md`.
 
 ## Dépannage
 
@@ -132,5 +236,11 @@ Les skills sont versionnés dans ce dépôt, et `install.sh` comme `setup-skills
   Terminer par `scripts/verify.sh`, qui signale tout écart restant avec le lock.
 - **Elementor Pro « vérifier chez le fournisseur »** dans `check-updates.sh` → licence non activée sur le starter : l'activer dans wp-admin (Elementor → Licence), ou gérer par zip.
 - **Novamira « vérifier chez le fournisseur »** → normal si son updater ne signale rien : l'extension n'est pas sur WordPress.org. Télécharger la nouvelle version sur novamira.ai et passer par `premium/`.
+
+| Message | Solution |
+|---|---|
+| Windows : `$'\r': command not found` | Les fins de ligne ont été converties. Mettre de côté `.env` et les zips, supprimer le dossier `starter`, puis refaire l'étape 2. |
+| `WordPress introuvable` | Le dossier `starter` doit être à côté de `app`, pas dedans. S'il est dans `app` : `cd ~/Local\ Sites/wp-starter && mv app/starter starter && cd starter` |
+| `mises à jour automatiques du cœur actives` | Sur `wp-starter` seulement, jamais sur un site client : `wp config set WP_AUTO_UPDATE_CORE false --raw` |
 
 Pour les problèmes de shell, de PHP ou de chemin, voir « Dépannage » dans le `README.md`.

@@ -14,7 +14,7 @@ Langue de travail : français (registre québécois), termes techniques en angla
     ├── README.md      installation et création de sites (public)
     ├── MAINTENANCE.md mises à jour, versions, blueprint, proposer une PR
     ├── config/        plugins.json (lock des extensions) · stack.json (cœur, thème, env) · settings.json (réglages) · snippets/ · client/ (CLAUDE.md posé à la racine des sites clients)
-    ├── scripts/       install.sh · check-updates.sh · update.sh · verify.sh · snapshot.sh · new-site.sh · setup-skills.sh · php/
+    ├── scripts/       install.sh · check-updates.sh · update.sh · verify.sh · snapshot.sh · new-site.sh · setup-skills.sh · package.sh · php/
     ├── premium/       zips Elementor Pro, Novamira (ignorés par Git)
     ├── reports/       sauvegardes SQL et rapports (ignorés par Git)
     ├── .claude/       commands/ (procédures ci-dessous) · skills/ (WordPress/agent-skills) · settings.json (permissions)
@@ -32,7 +32,7 @@ Les scripts localisent le WordPress automatiquement (`../app/public`, ou `WP_PAT
 | `/verify`     | Diagnostiquer et proposer les corrections.                     |
 | `/install`    | Première installation sur un site LocalWP vierge.              |
 | `/add-plugin` | Ajouter (ou retirer) une extension du starter.                 |
-| `/release`    | Figer une version : tag Git + checklist blueprint.             |
+| `/release`    | Figer une version : tag Git, package à publier, checklist blueprint.             |
 | `/new-site`   | Personnaliser un site client créé depuis le blueprint.         |
 
 `/update`, `/add-plugin` et `/release` relèvent de la maintenance (`MAINTENANCE.md`) : l'éditeur et son équipe les appliquent ; toute autre personne passe par une PR, et `/release` reste à l'équipe.
