@@ -4,7 +4,7 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 
 <!-- nouvelles entrées sous cette ligne (ne pas déplacer : update.sh insère ici) -->
 
-## 2026-12-30
+## 2026.12.3 — 2026-12-30
 
 - Nouveau : package `wp-starter-<version>.zip` à importer dans LocalWP, sans Git ni Terminal. Il ne contient pas Elementor Pro, que chacun ajoute avec sa licence. Fabriqué par `scripts/package.sh`, publié avec chaque version par `/release`
 - `new-site.sh` renouvelle les clés de sécurité de `wp-config.php` (elles étaient communes à tous les sites d'un même blueprint), signale les autres administrateurs et n'impose plus `admin@repotz.com` quand aucun courriel n'est fourni
