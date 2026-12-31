@@ -7,21 +7,19 @@ To install the starter or create a client site, see the [`README.md`](README.md)
 
 ## Troubleshooting
 
-The script messages are in French: they are quoted here exactly as they appear.
-
 | Message or problem | Solution |
 |---|---|
 | LocalWP refuses to import the zip | Check that it is `wp-starter-….zip` and not "Source code", and that it has not been unzipped. |
 | The Elementor *License* (*Licence*) menu is missing | Elementor Pro is not installed: the package only includes the free version. Repeat [step 2 of the installation](README.md#step-2-add-elementor-pro). |
-| `Commande requise introuvable : wp` (required command not found) | You are in an ordinary terminal. Use *Open site shell* in LocalWP. |
+| `Required command not found: wp` | You are in an ordinary terminal. Use *Open site shell* in LocalWP. |
 | Windows: `'scripts' is not recognized…`, or `cp` and `~` do not work | This is not Git Bash. Choose it as the terminal in the LocalWP preferences, then reopen *Open site shell*. |
 | Windows: LocalWP does not offer Git Bash | Reinstall Git for Windows in its default folder (`C:\Program Files\Git`), then restart LocalWP. |
 | `no such file or directory: scripts/…` | Go back to the right folder: `cd ~/Local\ Sites/wp-starter/starter` |
-| `HTTP injoignable` (site unreachable) | The site is stopped: start it in LocalWP (*Start site*). |
+| `HTTP unreachable` | The site is stopped: start it in LocalWP (*Start site*). |
 | `/wp-admin/` leads to a 404 page | WPS Hide Login is active. Use the address you chose (`/login/` by default). Forgotten address: `wp option get whl_page`, or `wp plugin deactivate wps-hide-login` to go back to the usual login page. |
 | The *WP Admin* button does not log you in | Choose `repotzadmin` under *One-click admin*, in LocalWP. |
 | Lost `repotzadmin` password | In the site shell: `wp user update repotzadmin --prompt=user_pass` |
-| `PHP affiche des messages parasites` (unexpected PHP output), `Failed loading … opcache.so`, `Xdebug requires Zend Engine API`, `Module "imagick" is already loaded` | Another PHP (Herd, Homebrew) comes before the LocalWP one: see below. |
+| `PHP prints unexpected messages`, `Failed loading … opcache.so`, `Xdebug requires Zend Engine API`, `Module "imagick" is already loaded` | Another PHP (Herd, Homebrew) comes before the LocalWP one: see below. |
 
 ### Another PHP takes the place of the LocalWP one
 

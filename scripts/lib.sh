@@ -51,13 +51,13 @@ WP_PATH="$(resolve_wp_path)" || {
   STARTER_PARENT="$(dirname "$STARTER_ROOT")"
   if [[ "$(basename "$STARTER_PARENT")" == "app" && -f "$STARTER_PARENT/public/wp-load.php" ]]; then
     {
-      echo "✗ WordPress introuvable : le dépôt est dans app/, il doit être à côté. Pour le déplacer :"
+      echo "✗ WordPress not found: the repository is inside app/, it must be next to it. To move it:"
       printf '  cd %q && mv app/%q starter && cd starter\n' "$(dirname "$STARTER_PARENT")" "$(basename "$STARTER_ROOT")"
     } >&2
   else
     {
-      echo "✗ WordPress introuvable dans $STARTER_PARENT/app/public."
-      echo "  Cloner le dépôt à côté de app/, ou définir WP_PATH dans .env (chemin absolu, ou relatif à la racine du dépôt)."
+      echo "✗ WordPress not found in $STARTER_PARENT/app/public."
+      echo "  Clone the repository next to app/, or set WP_PATH in .env (absolute path, or relative to the repository root)."
     } >&2
   fi
   exit 1
@@ -85,7 +85,7 @@ die()   { fail "$@"; exit 1; }
 require_cmd() {
   local c
   for c in "$@"; do
-    command -v "$c" >/dev/null 2>&1 || die "Commande requise introuvable : $c (lancer depuis « Open site shell » de LocalWP)."
+    command -v "$c" >/dev/null 2>&1 || die "Required command not found: $c (run this from "Open site shell" in LocalWP)."
   done
 }
 
@@ -105,7 +105,7 @@ prefer_localwp_php() {
 # les scripts (locale, slugs, versions) : on s'arrête avant de toucher au site.
 require_clean_php() {
   [[ "$(php -r 'echo "ok";' 2>/dev/null)" == "ok" ]] \
-    || die "PHP affiche des messages parasites ($(command -v php)). Lancer depuis « Open site shell » de LocalWP et vérifier : php -v."
+    || die "PHP prints unexpected messages ($(command -v php)). Run this from "Open site shell" in LocalWP and check: php -v."
 }
 
 prefer_localwp_php
@@ -219,9 +219,9 @@ remove_extra_languages() {
   while IFS= read -r lang; do
     [[ -z "$lang" ]] && continue
     if grep -qx "$lang" <<<"$left"; then
-      warn "Langue $lang : désinstallation échouée"
+      warn "Language $lang: removal failed"
     else
-      ok "Langue inutilisée retirée : $lang"
+      ok "Unused language removed: $lang"
     fi
   done <<<"$list"
   [[ -z "$left" ]]

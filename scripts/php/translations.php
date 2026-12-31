@@ -16,7 +16,7 @@
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
-	fwrite( STDERR, "Ce script doit être lancé via `wp eval-file`.\n" );
+	fwrite( STDERR, "This script must be run through `wp eval-file`.\n" );
 	exit( 1 );
 }
 
@@ -24,7 +24,7 @@ $mode   = $args[0] ?? '';
 $locale = $args[1] ?? '';
 $lock   = json_decode( (string) @file_get_contents( $args[2] ?? '' ), true );
 if ( ! in_array( $mode, array( 'apply', 'dry-run', 'check' ), true ) || ! preg_match( '/^[a-z]{2,3}(_[A-Za-z0-9]+)*$/', $locale ) || ! isset( $lock['plugins'] ) ) {
-	WP_CLI::error( 'Usage : translations.php <apply|dry-run|check> <langue> <config/plugins.json>' );
+	WP_CLI::error( 'Usage: translations.php <apply|dry-run|check> <language> <config/plugins.json>' );
 }
 
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -36,12 +36,12 @@ require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 
 // Les URL de téléchargement d'Elementor Pro contiennent un jeton de licence : jamais affichées.
 $say = static function ( $level, $message ) {
-	$message = preg_replace( '#https?://\S+#', '[URL masquée]', wp_strip_all_tags( $message ) );
+	$message = preg_replace( '#https?://\S+#', '[URL hidden]', wp_strip_all_tags( $message ) );
 	echo $level, "\t", trim( preg_replace( '/\s+/', ' ', $message ) ), "\n";
 };
 
 if ( 'en_US' === $locale ) {
-	$say( 'ok', 'Traductions : en_US est la langue d’origine, rien à installer' );
+	$say( 'ok', 'Translations: en_US is the original language, nothing to install' );
 	WP_CLI::halt( 0 );
 }
 
@@ -105,15 +105,15 @@ if ( array_filter( $items, $vendor_silent ) && defined( '\\ElementorPro\\License
 
 $failures = 0;
 $groups   = array(
-	'core'    => 'du cœur',
-	'plugins' => 'des extensions',
-	'themes'  => 'du thème',
+	'core'    => 'Core',
+	'plugins' => 'Plugin',
+	'themes'  => 'Theme',
 );
 $pending  = array();
 foreach ( $groups as $group => $label ) {
 	if ( empty( $answered[ $group ] ) ) {
 		$failures++;
-		$say( 'warn', "Traductions {$label} : WordPress.org n’a pas répondu, mises à jour non vérifiées" );
+		$say( 'warn', "{$label} translations: WordPress.org did not respond, updates not checked" );
 	}
 	$transient = get_site_transient( "update_{$group}" );
 	foreach ( (array) ( $transient->translations ?? array() ) as $offer ) {
@@ -144,7 +144,7 @@ foreach ( $items as $item ) {
 
 	if ( ! $offer && $vendor_silent( $item ) ) {
 		$failures++;
-		$say( 'warn', "Traduction {$locale} de {$label} : non vérifiée, le fournisseur n’a pas répondu (réseau, ou licence inactive ?)" );
+		$say( 'warn', "{$locale} translation of {$label}: not checked, the vendor did not respond (network, or inactive license?)" );
 		continue;
 	}
 
@@ -180,7 +180,7 @@ foreach ( $items as $item ) {
 
 	$todo++;
 	if ( 'apply' !== $mode ) {
-		$say( 'info', "Traduction {$locale} de {$label} : " . ( $installed ? 'mise à jour disponible' : 'à installer' ) );
+		$say( 'info', "{$locale} translation of {$label}: " . ( $installed ? 'update available' : 'to install' ) );
 		continue;
 	}
 
@@ -190,27 +190,27 @@ foreach ( $items as $item ) {
 	$result   = is_array( $results ) ? reset( $results ) : $results;
 	if ( is_array( $result ) && $lang_file( $item ) ) {
 		$changed++;
-		$say( 'ok', "Traduction {$locale} de {$label} : " . ( $installed ? 'mise à jour' : 'installée' ) );
+		$say( 'ok', "{$locale} translation of {$label}: " . ( $installed ? 'updated' : 'installed' ) );
 	} else {
 		$failures++;
 		$messages = $skin->get_upgrade_messages(); // Le dernier message de WordPress donne la raison.
-		$reason   = is_wp_error( $result ) ? $result->get_error_message() : ( end( $messages ) ?: 'fichiers non installés' );
-		$say( 'warn', "Traduction {$locale} de {$label} : échec ({$reason})" );
+		$reason   = is_wp_error( $result ) ? $result->get_error_message() : ( end( $messages ) ?: 'files not installed' );
+		$say( 'warn', "{$locale} translation of {$label}: failed ({$reason})" );
 	}
 }
 
 // --- Bilan -------------------------------------------------------------------------
 if ( $unverified ) {
-	$say( 'warn', "Traductions {$locale} non vérifiées, WordPress.org injoignable : " . implode( ', ', $unverified ) );
+	$say( 'warn', "{$locale} translations not checked, WordPress.org unreachable: " . implode( ', ', $unverified ) );
 }
 if ( $unavailable ) {
-	$say( 'info', "Sans traduction {$locale} : " . implode( ', ', $unavailable ) );
+	$say( 'info', "No {$locale} translation: " . implode( ', ', $unavailable ) );
 }
 if ( $changed ) {
 	wp_clean_update_cache(); // Sinon wp-admin annoncerait encore les traductions qu'on vient d'installer.
 	$say( 'changed', (string) $changed );
 }
 if ( ! $failures && ( 'apply' === $mode || ! $todo ) ) {
-	$say( 'ok', "Traductions {$locale} à jour (" . ( $up_to_date + $changed ) . ' éléments)' );
+	$say( 'ok', "{$locale} translations up to date (" . ( $up_to_date + $changed ) . ' items)' );
 }
 WP_CLI::halt( $failures ? 1 : ( 'check' === $mode && $todo ? 2 : 0 ) );

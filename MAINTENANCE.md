@@ -4,13 +4,13 @@ The starter is maintained by its publisher (RepOtz) and its team, meaning the pe
 
 The team's role: keep the `wp-starter` site up to date, keep the lock (`config/*.json`) and the `CHANGELOG.md` in step, review PRs, then freeze a version for users to download.
 
-The scripts, their messages and the `CHANGELOG.md` are in French. Messages are quoted here exactly as they appear.
+The code comments and the `CHANGELOG.md` are in French.
 
 ## Suggesting a change
 
 1. Fork the repository and create a branch.
 2. Make the change on your own `wp-starter` site, using the procedures below: `scripts/update.sh` or `/update` for an update, never a manual edit of the versions in `config/*.json`.
-3. Run `scripts/verify.sh`: it must show `Aucune erreur` (no errors).
+3. Run `scripts/verify.sh`: it must show `No errors`.
 4. Open a PR, with one commit per intention, as Conventional Commits in French (`chore(update): …`, `fix(settings): …`, `docs: …`), and a line in the `CHANGELOG.md`.
 
 Never include a premium zip, a `.env`, a password or content specific to a client. Merging, the version tag, the package and the blueprint remain the team's responsibility.
@@ -87,7 +87,7 @@ Drag the Elementor Pro and Novamira zips into it. Keep a copy elsewhere, because
 scripts/install.sh
 ```
 
-At the end of the "Compte administrateur" (administrator account) section, the script shows the `repotzadmin` username and its password. **Write this password down right away: it is shown only once.**
+At the end of the "Administrator account" section, the script shows the `repotzadmin` username and its password. **Write this password down right away: it is shown only once.**
 
 If a zip is missing, the installation continues without that plugin. Add the zip to `premium`, then run `scripts/install.sh --skip-admin` to keep the same password.
 
@@ -104,10 +104,10 @@ If a zip is missing, the installation continues without that plugin. Add the zip
 scripts/verify.sh
 ```
 
-The last line must start with **`✓ Aucune erreur`** (no errors).
+The last line must start with **`✓ No errors`**.
 
 - A `✗` line is an error: fix it before going on (see "Troubleshooting" below and in [`HELP.md`](HELP.md)).
-- A `!` line is a warning. **`autres administrateurs` (other administrators) must be fixed before the blueprint**: that account and its password would be copied to every client site. The others do not block anything. `installé X, lock Y` (installed X, lock Y) means that your version differs from the expected one, often because a zip or WordPress is more recent. Nothing to fix.
+- A `!` line is a warning. **`other administrators` must be fixed before the blueprint**: that account and its password would be copied to every client site. The others do not block anything. `installed X, lock Y` means that your version differs from the expected one, often because a zip or WordPress is more recent. Nothing to fix.
 
 ### Step 7: save the template
 
@@ -143,14 +143,14 @@ On another computer or another copy of the repository: `git pull` to get the cur
 
 `update.sh` installs missing translations and updates those of the core, the plugins and the active theme on every run, even if no version has changed. The language comes from `config/settings.json`; other languages on the site are left alone. `install.sh` does the same during installation, and `check-updates.sh` and `verify.sh` report what is left to do.
 
-- `Sans traduction fr_CA : …` (no fr_CA translation) is information: nobody has published a translation in that language for these plugins, so they stay in English.
-- `échec` (failed) or `non vérifiée` (not checked) is a real problem, often the network or the Elementor Pro license (its translation comes from Elementor, not from WordPress.org). The rest of the update continues: run `scripts/update.sh` again.
+- `No fr_CA translation: …` is information: nobody has published a translation in that language for these plugins, so they stay in English.
+- `failed` or `not checked` is a real problem, often the network or the Elementor Pro license (its translation comes from Elementor, not from WordPress.org). The rest of the update continues: run `scripts/update.sh` again.
 
 Translations are not in the lock: if only they have changed, there is nothing to commit, but the blueprint must be made again.
 
 WordPress asks for translations for every installed language, even unused ones (for example `fr_FR`, which comes with some WordPress installations). `install.sh` therefore removes the languages used neither by the site, nor by an account, nor by Polylang, and `verify.sh` reports any that remain. `new-site.sh` leaves them alone: a client site may need them.
 
-### "installé X, lock Y" with no update available
+### "installed X, lock Y" with no update available
 
 This means that an update was made outside `update.sh`, for example in wp-admin. `/update` then has nothing to apply and stops. To realign the lock:
 
@@ -173,11 +173,11 @@ Two plugins do not come from the WordPress.org directory and are declared `sourc
 | `update_check` | `license` | `manual` |
 | Automatic update | Yes, if the license is active on the starter: `update.sh` uses the Elementor updater as it would for a WordPress.org plugin | Only if the plugin has its own updater and reports to WordPress; otherwise no |
 | Update by zip | Add the new zip → `update.sh --plugin elementor-pro` | Add the new zip → `update.sh --plugin novamira` |
-| What `check-updates.sh` shows without a license / updater | `vérifier chez le fournisseur` (check with the vendor) + URL | `vérifier chez le fournisseur` + URL |
+| What `check-updates.sh` shows without a license / updater | `check with the vendor` + URL | `check with the vendor` + URL |
 
 How `update.sh` handles these two: if it finds in `premium/` a zip whose version (read inside the zip) is higher than the installed one, it installs it over the old one (`wp plugin install --force`); otherwise it tries `wp plugin update <slug>`, which only does something if an updater has reported a new version. In all cases, a missing update for these plugins does not block the others.
 
-Typical manual cycle for Novamira: `/status` shows `vérifier chez le fournisseur` → go to novamira.ai and download the latest version → put the zip in `premium/` (delete the old zip) → `scripts/update.sh --plugin novamira` or `/update novamira` → the lock and the CHANGELOG are updated → commit → *Save as Blueprint*.
+Typical manual cycle for Novamira: `/status` shows `check with the vendor` → go to novamira.ai and download the latest version → put the zip in `premium/` (delete the old zip) → `scripts/update.sh --plugin novamira` or `/update novamira` → the lock and the CHANGELOG are updated → commit → *Save as Blueprint*.
 
 ## Adding or removing a plugin
 
@@ -236,13 +236,13 @@ The skills are versioned in this repository, and both `install.sh` and `setup-sk
   - Core: `wp core update --version=<lock version> --force`
 
   Finish with `scripts/verify.sh`, which reports any remaining difference from the lock.
-- **Elementor Pro `vérifier chez le fournisseur`** in `check-updates.sh` → the license is not active on the starter: activate it in wp-admin (Elementor → License), or manage it by zip.
-- **Novamira `vérifier chez le fournisseur`** → normal if its updater reports nothing: the plugin is not on WordPress.org. Download the new version from novamira.ai and use `premium/`.
+- **Elementor Pro `check with the vendor`** in `check-updates.sh` → the license is not active on the starter: activate it in wp-admin (Elementor → License), or manage it by zip.
+- **Novamira `check with the vendor`** → normal if its updater reports nothing: the plugin is not on WordPress.org. Download the new version from novamira.ai and use `premium/`.
 
 | Message | Solution |
 |---|---|
 | Windows: `$'\r': command not found` | The line endings were converted. Set `.env` and the zips aside, delete the `starter` folder, then repeat step 2. |
-| `WordPress introuvable` (WordPress not found) | The `starter` folder must be next to `app`, not inside it. If it is in `app`: `cd ~/Local\ Sites/wp-starter && mv app/starter starter && cd starter` |
-| `mises à jour automatiques du cœur actives` (automatic core updates are on) | On `wp-starter` only, never on a client site: `wp config set WP_AUTO_UPDATE_CORE false --raw` |
+| `WordPress not found` | The `starter` folder must be next to `app`, not inside it. If it is in `app`: `cd ~/Local\ Sites/wp-starter && mv app/starter starter && cd starter` |
+| `automatic core updates are on` | On `wp-starter` only, never on a client site: `wp config set WP_AUTO_UPDATE_CORE false --raw` |
 
 For shell, PHP or path problems, see [`HELP.md`](HELP.md).

@@ -8,7 +8,7 @@
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
-	fwrite( STDERR, "Ce script doit être lancé via `wp eval-file`.\n" );
+	fwrite( STDERR, "This script must be run through `wp eval-file`.\n" );
 	exit( 1 );
 }
 
@@ -16,7 +16,7 @@ $plugins_file = $args[0] ?? '';
 $stack_file   = $args[1] ?? '';
 foreach ( array( $plugins_file, $stack_file ) as $f ) {
 	if ( ! is_writable( $f ) ) {
-		WP_CLI::error( "Fichier introuvable ou non inscriptible : {$f}" );
+		WP_CLI::error( "File not found or not writable: {$f}" );
 	}
 }
 
@@ -66,5 +66,5 @@ if ( $changes ) {
 		WP_CLI::log( $c );
 	}
 } else {
-	WP_CLI::log( 'Aucun changement de version.' );
+	WP_CLI::log( 'No version change.' );
 }

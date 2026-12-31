@@ -7,7 +7,7 @@
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
-	fwrite( STDERR, "Ce script doit être lancé via `wp eval-file`.\n" );
+	fwrite( STDERR, "This script must be run through `wp eval-file`.\n" );
 	exit( 1 );
 }
 
@@ -15,12 +15,12 @@ $settings_file = $args[0] ?? '';
 $dry_run       = in_array( 'dry-run', $args, true );
 
 if ( ! $settings_file || ! is_readable( $settings_file ) ) {
-	WP_CLI::error( "Fichier settings.json introuvable : {$settings_file}" );
+	WP_CLI::error( "settings.json file not found: {$settings_file}" );
 }
 
 $settings = json_decode( file_get_contents( $settings_file ), true );
 if ( json_last_error() !== JSON_ERROR_NONE ) {
-	WP_CLI::error( 'settings.json invalide : ' . json_last_error_msg() );
+	WP_CLI::error( 'invalid settings.json: ' . json_last_error_msg() );
 }
 
 $changed = 0;
@@ -51,13 +51,13 @@ foreach ( $settings['options'] ?? array() as $key => $value ) {
 		update_option( $key, $value );
 	}
 }
-WP_CLI::log( sprintf( 'Options : %d modifiée(s), %d déjà conforme(s).', $changed, $same ) );
+WP_CLI::log( sprintf( 'Options: %d changed, %d already correct.', $changed, $same ) );
 
 // --- 2. Nom du site starter (uniquement s'il est vide ou par défaut) ---------
 $default_name = $settings['site_defaults']['blogname'] ?? '';
 $blogname     = get_option( 'blogname' );
 if ( $default_name && ( '' === $blogname || preg_match( '/^(My WordPress|Mon site|Local Site)/i', $blogname ) ) ) {
-	WP_CLI::log( "  blogname : « {$blogname} » → « {$default_name} »" );
+	WP_CLI::log( "  blogname: '{$blogname}' → '{$default_name}'" );
 	if ( ! $dry_run ) {
 		update_option( 'blogname', $default_name );
 	}
@@ -81,7 +81,7 @@ if ( ! empty( $cleanup['delete_sample_content'] ) ) {
 		}
 	}
 	foreach ( $samples as $p ) {
-		WP_CLI::log( "  Suppression {$p->post_type} #{$p->ID} « {$p->post_title} »" );
+		WP_CLI::log( "  Deleting {$p->post_type} #{$p->ID} '{$p->post_title}'" );
 		if ( ! $dry_run ) {
 			wp_delete_post( $p->ID, true );
 		}
@@ -92,7 +92,7 @@ if ( ! empty( $cleanup['delete_sample_content'] ) ) {
 	// Commentaire d'exemple
 	foreach ( get_comments( array( 'number' => 5, 'orderby' => 'comment_ID', 'order' => 'ASC' ) ) as $c ) {
 		if ( false !== stripos( $c->comment_author, 'WordPress' ) || false !== stripos( $c->comment_content, 'wapuu' ) ) {
-			WP_CLI::log( "  Suppression commentaire #{$c->comment_ID}" );
+			WP_CLI::log( "  Deleting comment #{$c->comment_ID}" );
 			if ( ! $dry_run ) {
 				wp_delete_comment( $c->comment_ID, true );
 			}
@@ -107,7 +107,7 @@ if ( ! empty( $cleanup['delete_default_themes_except'] ) ) {
 		// Les thèmes par défaut ne s'appellent plus tous « twenty… » (Ipsum, avec WordPress 7.2) : l'auteur les identifie.
 		$is_default = 0 === strpos( $slug, 'twenty' ) || 0 === strcasecmp( 'the WordPress team', trim( (string) $theme->get( 'Author' ) ) );
 		if ( $is_default && ! in_array( $slug, $keep, true ) && ! in_array( $slug, $active, true ) ) {
-			WP_CLI::log( "  Suppression thème {$slug}" );
+			WP_CLI::log( "  Deleting theme {$slug}" );
 			if ( ! $dry_run ) {
 				delete_theme( $slug );
 			}
@@ -123,11 +123,11 @@ if ( ! empty( $cleanup['empty_trash'] ) && ! $dry_run ) {
 
 if ( ! empty( $cleanup['flush_rewrite_rules'] ) && ! $dry_run ) {
 	flush_rewrite_rules( true );
-	WP_CLI::log( '  Règles de réécriture régénérées.' );
+	WP_CLI::log( '  Rewrite rules regenerated.' );
 }
 
 if ( $dry_run ) {
-	WP_CLI::success( 'Simulation terminée (aucune modification).' );
+	WP_CLI::success( 'Dry run finished (nothing changed).' );
 } else {
-	WP_CLI::success( 'Réglages appliqués.' );
+	WP_CLI::success( 'Settings applied.' );
 }

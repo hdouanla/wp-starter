@@ -6,7 +6,7 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 
 ## 2026-12-30
 
-- Documentation publique en anglais : `README.md`, `MAINTENANCE.md` et `.env.example`. Les scripts et le site installé restent en français
+- Documentation publique en anglais : `README.md`, `MAINTENANCE.md` et `.env.example`. Les messages des scripts sont aussi en anglais ; le site installé reste en français
 - `README.md` raccourci : le dépannage et la référence passent dans `HELP.md` ; le téléchargement renvoie à la section *Releases*
 
 ## 2026.12.3 — 2026-12-30

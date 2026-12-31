@@ -14,7 +14,7 @@ You install the starter **only once** on your computer. You then turn it into a 
 | Move to a new version of the starter | [Updates](#updates) |
 | Fix a problem | [Help and troubleshooting](HELP.md) |
 
-**The installed site is in Canadian French.** This guide gives the WordPress menu names in English, with the French label in parentheses. The script messages are also in French.
+**The installed site is in Canadian French.** This guide gives the WordPress menu names in English, with the French label in parentheses.
 
 ## 1. Install the starter (only once)
 

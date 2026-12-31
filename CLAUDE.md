@@ -2,7 +2,7 @@
 
 Package de démarrage WordPress de RepOtz pour LocalWP. Ce dépôt **n'est pas** un site WordPress : c'est la source de vérité (configuration, scripts, procédures) qui pilote le site LocalWP `wp-starter`, lequel est ensuite figé en **blueprint** LocalWP pour créer les sites clients.
 
-Langue de travail : français (registre québécois), termes techniques en anglais acceptés. Exception : la documentation publique (`README.md`, `HELP.md`, `MAINTENANCE.md`, `.env.example`) est en anglais. Réponses courtes, orientées décision.
+Langue de travail : français (registre québécois), termes techniques en anglais acceptés. Exception : la documentation publique (`README.md`, `HELP.md`, `MAINTENANCE.md`, `.env.example`) et les messages affichés par les scripts sont en anglais ; les commentaires du code restent en français. Réponses courtes, orientées décision.
 
 ## Où tu es
 

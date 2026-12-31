@@ -9,7 +9,7 @@
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
-	fwrite( STDERR, "Ce script doit être lancé via `wp eval-file`.\n" );
+	fwrite( STDERR, "This script must be run through `wp eval-file`.\n" );
 	exit( 1 );
 }
 
@@ -19,7 +19,7 @@ $as_json      = in_array( 'json', $args, true );
 
 foreach ( array( $plugins_file, $stack_file ) as $f ) {
 	if ( ! is_readable( $f ) ) {
-		WP_CLI::error( "Fichier introuvable : {$f}" );
+		WP_CLI::error( "File not found: {$f}" );
 	}
 }
 $lock  = json_decode( file_get_contents( $plugins_file ), true );
@@ -84,7 +84,7 @@ $theme_row = array(
 	'slug'      => $theme_slug,
 	'name'      => $stack['theme']['name'] ?? $theme_slug,
 	'locked'    => $stack['theme']['version'] ?? '',
-	'installed' => $theme_installed ?: 'absent',
+	'installed' => $theme_installed ?: 'missing',
 	'available' => $theme_available ?: '?',
 	'source'    => $stack['theme']['source'] ?? 'wporg',
 	'status'    => ! $theme_installed ? 'missing' : ( version_compare( $theme_available, $theme_installed, '>' ) ? 'update' : 'ok' ),
@@ -103,7 +103,7 @@ foreach ( $lock['plugins'] as $p ) {
 		'slug'         => $slug,
 		'name'         => $p['name'],
 		'locked'       => $p['version'],
-		'installed'    => $inst ? $inst['data']['Version'] : 'absent',
+		'installed'    => $inst ? $inst['data']['Version'] : 'missing',
 		'available'    => '?',
 		'source'       => $p['source'],
 		'update_check' => $p['update_check'] ?? 'wporg',
@@ -124,7 +124,7 @@ foreach ( $lock['plugins'] as $p ) {
 			$row['status']    = 'ok';
 		} else {
 			// Aucune info : premium sans licence active, ou plugin hors dépôt sans updater.
-			$row['available'] = 'inconnu';
+			$row['available'] = 'unknown';
 			$row['status']    = ( 'manual' === $row['update_check'] || 'license' === $row['update_check'] ) ? 'check-vendor' : 'unknown';
 		}
 		if ( 'ok' === $row['status'] && version_compare( $row['installed'], $row['locked'], '!=' ) ) {
@@ -167,36 +167,36 @@ if ( $as_json ) {
 }
 
 $labels = array(
-	'ok'           => 'à jour',
-	'update'       => 'MISE À JOUR',
-	'missing'      => 'MANQUANT',
-	'inactive'     => 'INACTIF',
-	'lock-drift'   => 'lock ≠ installé',
-	'check-vendor' => 'vérifier chez le fournisseur',
-	'unknown'      => 'inconnu',
-	'not-in-lock'  => 'HORS LOCK',
+	'ok'           => 'up to date',
+	'update'       => 'UPDATE',
+	'missing'      => 'MISSING',
+	'inactive'     => 'INACTIVE',
+	'lock-drift'   => 'lock ≠ installed',
+	'check-vendor' => 'check with the vendor',
+	'unknown'      => 'unknown',
+	'not-in-lock'  => 'NOT IN LOCK',
 );
 $table = array();
 foreach ( $rows as $r ) {
 	$table[] = array(
 		'Type'       => $r['type'],
-		'Extension'  => $r['name'],
+		'Name'       => $r['name'],
 		'Slug'       => $r['slug'],
 		'Lock'       => $r['locked'],
-		'Installée'  => $r['installed'],
-		'Disponible' => $r['available'],
+		'Installed'  => $r['installed'],
+		'Available'  => $r['available'],
 		'Source'     => $r['source'],
-		'État'       => $labels[ $r['status'] ] ?? $r['status'],
+		'Status'     => $labels[ $r['status'] ] ?? $r['status'],
 	);
 }
-WP_CLI\Utils\format_items( 'table', $table, array( 'Type', 'Extension', 'Slug', 'Lock', 'Installée', 'Disponible', 'Source', 'État' ) );
+WP_CLI\Utils\format_items( 'table', $table, array( 'Type', 'Name', 'Slug', 'Lock', 'Installed', 'Available', 'Source', 'Status' ) );
 WP_CLI::log( '' );
 $missing = count( wp_list_filter( $rows, array( 'status' => 'missing' ) ) );
 if ( $updates_available ) {
-	WP_CLI::log( "{$updates_available} mise(s) à jour disponible(s)." );
+	WP_CLI::log( "{$updates_available} update(s) available." );
 } elseif ( ! $missing ) {
-	WP_CLI::log( 'Tout est à jour.' );
+	WP_CLI::log( 'Everything is up to date.' );
 }
 if ( $missing ) {
-	WP_CLI::log( "{$missing} élément(s) manquant(s) : lancer scripts/install.sh." );
+	WP_CLI::log( "{$missing} item(s) missing: run scripts/install.sh." );
 }

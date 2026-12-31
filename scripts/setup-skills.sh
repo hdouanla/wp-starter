@@ -14,18 +14,18 @@ while (( $# )); do
   case "$1" in
     --ref) REF="$2"; shift ;;
     --local) LOCAL=1 ;;
-    *) echo "Option inconnue : $1" >&2; exit 1 ;;
+    *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
   shift
 done
 
 if (( ! LOCAL )); then
-  command -v git >/dev/null || { echo "git requis" >&2; exit 1; }
+  command -v git >/dev/null || { echo "git is required" >&2; exit 1; }
 
   TMP="$(mktemp -d)"
   trap 'rm -rf "$TMP"' EXIT
 
-  echo "▸ Clonage de WordPress/agent-skills ($REF)…"
+  echo "▸ Cloning WordPress/agent-skills ($REF)…"
   git clone --quiet --depth 1 --branch "$REF" https://github.com/WordPress/agent-skills "$TMP/agent-skills"
   COMMIT="$(git -C "$TMP/agent-skills" rev-parse --short HEAD)"
 
@@ -36,7 +36,7 @@ if (( ! LOCAL )); then
   cp "$TMP/agent-skills/LICENSE" "$DEST/LICENSE-agent-skills"
   echo "$COMMIT" > "$DEST/.agent-skills-commit"
 
-  echo "✓ .claude/skills mis à niveau (WordPress/agent-skills@$COMMIT)"
+  echo "✓ .claude/skills upgraded (WordPress/agent-skills@$COMMIT)"
   for d in "$DEST"/*/; do echo "   $(basename "$d")"; done
 fi
 
@@ -47,14 +47,14 @@ if (
   # shellcheck disable=SC1091
   source "$ROOT/scripts/lib.sh"
   copy_skills_to "$WP_PATH" mirror
-  ok "Skills copiés dans $WP_PATH/.claude/skills (agent-skills@$(cat "$WP_PATH/.claude/skills/.agent-skills-commit" 2>/dev/null || echo '?'))"
+  ok "Skills copied to $WP_PATH/.claude/skills (agent-skills@$(cat "$WP_PATH/.claude/skills/.agent-skills-commit" 2>/dev/null || echo '?'))"
 ); then
   :
 else
-  echo "! Skills non copiés dans app/public/.claude/skills du starter (voir ci-dessus)" >&2
+  echo "! Skills not copied to the starter's app/public/.claude/skills (see above)" >&2
   (( LOCAL )) && exit 1
 fi
 
 if (( ! LOCAL )); then
-  echo "▸ Vérifier le diff, puis commiter : git add .claude/skills && git commit -m \"chore(skills): agent-skills@$COMMIT\""
+  echo "▸ Review the diff, then commit: git add .claude/skills && git commit -m \"chore(skills): agent-skills@$COMMIT\""
 fi

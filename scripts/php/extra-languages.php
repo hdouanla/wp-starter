@@ -7,11 +7,11 @@
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
-	fwrite( STDERR, "Ce script doit être lancé via `wp eval-file`.\n" );
+	fwrite( STDERR, "This script must be run through `wp eval-file`.\n" );
 	exit( 1 );
 }
 if ( empty( $args[0] ) ) {
-	WP_CLI::error( 'Usage : extra-languages.php <langue voulue>' );
+	WP_CLI::error( 'Usage: extra-languages.php <wanted language>' );
 }
 
 $installed = get_available_languages();
