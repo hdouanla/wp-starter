@@ -85,7 +85,9 @@ info "WordPress : $WP_PATH ($(wpc option get home))"
 wpc option update blogname "$NAME" >/dev/null
 ok "Nom du site : $NAME"
 ADMIN_LOGIN="$(json_get "$CONFIG_DIR/settings.json" '$d["admin"]["user_login"]')"
-EMAIL="${EMAIL:-${ADMIN_EMAIL:-admin@repotz.com}}"
+# Sans --email ni .env (site issu du package) : on garde l'adresse actuelle plutôt que d'en imposer une.
+EMAIL="${EMAIL:-${ADMIN_EMAIL:-$(wpc option get admin_email)}}"
+[[ "$EMAIL" != *.invalid ]] || warn "Aucun courriel réel : relancer avec --email, sinon la récupération du mot de passe ne fonctionnera pas."
 wpc option update admin_email "$EMAIL" >/dev/null
 wpc option delete new_admin_email >/dev/null 2>&1 || true
 ok "Courriel admin : $EMAIL"
@@ -102,6 +104,18 @@ fi
 wpc user meta update "$ADMIN_LOGIN" show_admin_bar_front false >/dev/null
 # Invalider les sessions héritées du blueprint
 wpc user session destroy "$ADMIN_LOGIN" --all >/dev/null 2>&1 || true
+
+# --- Clés de sécurité -------------------------------------------------------
+# Le blueprint copie wp-config.php : sans cela, tous les sites clients auraient les mêmes clés.
+if wpc config shuffle-salts >/dev/null; then
+  ok "Clés de sécurité renouvelées"
+else
+  warn "Clés de sécurité : renouvellement échoué, lancer wp config shuffle-salts"
+fi
+
+# --- Autres administrateurs hérités du blueprint ------------------------------
+OTHER_ADMINS="$(wpc user list --role=administrator --field=user_login | grep -vxF -- "$ADMIN_LOGIN" || true)"
+[[ -z "$OTHER_ADMINS" ]] || warn "Autres administrateurs, avec le mot de passe du starter : ${OTHER_ADMINS//$'\n'/, } (à supprimer dans Utilisateurs)"
 
 # --- Langue (optionnel) -----------------------------------------------------
 if [[ -n "$LOCALE" ]]; then
