@@ -7,6 +7,7 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 ## 2026-12-30
 
 - Documentation publique en anglais : `README.md`, `MAINTENANCE.md` et `.env.example`. Les messages des scripts sont aussi en anglais ; le site installé reste en français
+- Correctif : 26 fichiers du cœur (module `php-ai-client`) manquaient dans le package 2026.12.3, leurs noms étant coupés par `wp core download`. `package.sh` part de l'archive zip officielle et refuse un cœur qui ne passe pas `wp core verify-checksums`. Pour réparer un site issu de ce package : `wp core update --version=7.2 --force`
 - `README.md` raccourci : le dépannage et la référence passent dans `HELP.md` ; le téléchargement renvoie à la section *Releases*
 
 ## 2026.12.3 — 2026-12-30

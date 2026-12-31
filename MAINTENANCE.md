@@ -209,7 +209,7 @@ The skills are versioned in this repository, and both `install.sh` and `setup-sk
 - **Without Elementor Pro**: it is paid, so everyone adds their own zip. Novamira is included, as its AGPL-3.0 license allows.
 - **Without security keys**: WordPress generates its own on first use.
 - **Unknown password** for `repotzadmin`: you get in through *WP Admin* (*One-click admin*) in LocalWP.
-- The script refuses to create the zip if a version differs from the lock, or if it finds a `.env`, a Git repository, the email, a license or a path from the computer in it.
+- The script refuses to create the zip if a WordPress core file is missing or altered, if a version differs from the lock, or if it finds a `.env`, a Git repository, the email, a license or a path from the computer in it.
 
 **Always import the zip into LocalWP before publishing it.** Never publish a blueprint instead: it contains Elementor Pro, its license and your accounts.
 

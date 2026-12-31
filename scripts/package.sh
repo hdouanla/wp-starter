@@ -18,7 +18,7 @@ while (( $# )); do
   esac
   shift
 done
-require_cmd git zip unzip mysqld mysqladmin mysqldump mysql
+require_cmd git curl zip unzip mysqld mysqladmin mysqldump mysql
 [[ -n "$VERSION" ]] || VERSION="$(git -C "$STARTER_ROOT" describe --tags --always)"
 VERSION="${VERSION#v}"
 OUT="$REPORTS_DIR/wp-starter-$VERSION.zip"
@@ -54,7 +54,11 @@ ok "Temporary MySQL started"
 git -C "$STARTER_ROOT" archive HEAD | tar -xf - -C "$SITE/starter"
 cp "$NOVAMIRA_ZIP" "$SITE/starter/premium/"
 tmpwp() { wp --path="$SITE/app/public" --no-color "$@"; }
-tmpwp core download --version="$CORE_VER" --locale="$LOCALE" >/dev/null
+# Archive zip, et non `wp core download` : il extrait un tar.gz en coupant les chemins de plus de 100 caractères.
+CORE_URL="https://downloads.wordpress.org/release/$LOCALE/wordpress-$CORE_VER.zip"
+curl -fsSL --max-time 300 -o "$WORK/wordpress.zip" "$CORE_URL" || die "WordPress download failed: $CORE_URL"
+unzip -q "$WORK/wordpress.zip" -d "$WORK/core"
+cp -R "$WORK/core/wordpress/." "$SITE/app/public/"
 tmpwp config create --dbname=local --dbuser=root --dbpass=root --dbhost="localhost:$SOCK" --locale="$LOCALE" >/dev/null
 tmpwp config set WP_ENVIRONMENT_TYPE local --type=constant >/dev/null
 tmpwp core install --url=http://wp-starter.local --title=wp-starter --admin_user="$ADMIN_LOGIN" \
@@ -66,7 +70,10 @@ env WP_PATH="$SITE/app/public" "$SITE/starter/scripts/install.sh" --skip-admin >
   || { tail -20 "$WORK/install.log" >&2; die "install.sh failed"; }
 grep -E '^(!|✗)' "$WORK/install.log" || true
 
-# --- 3. Versions : exactement celles du lock -----------------------------------
+# --- 3. Intégrité et versions : exactement celles du lock ----------------------
+tmpwp core verify-checksums --version="$CORE_VER" --locale="$LOCALE" >"$WORK/checksums.log" 2>&1 \
+  || { tail -5 "$WORK/checksums.log" >&2; die "WordPress core files are not intact: see $WORK/checksums.log"; }
+ok "WordPress core files are intact"
 while IFS= read -r slug; do
   want="$(plugin_field "$slug" version)"
   if [[ "$slug" == "elementor-pro" ]]; then
