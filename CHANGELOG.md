@@ -4,6 +4,11 @@ Une section par jour (`## AAAA-MM-JJ`), renommée « version — date » à la c
 
 <!-- nouvelles entrées sous cette ligne (ne pas déplacer : update.sh insère ici) -->
 
+## 2026-12-30
+
+- Documentation publique en anglais : `README.md`, `MAINTENANCE.md` et `.env.example`. Les scripts et le site installé restent en français
+- `README.md` raccourci : le dépannage et la référence passent dans `HELP.md` ; le téléchargement renvoie à la section *Releases*
+
 ## 2026.12.3 — 2026-12-30
 
 - Nouveau : package `wp-starter-<version>.zip` à importer dans LocalWP, sans Git ni Terminal. Il ne contient pas Elementor Pro, que chacun ajoute avec sa licence. Fabriqué par `scripts/package.sh`, publié avec chaque version par `/release`

@@ -2,7 +2,7 @@
 
 Package de démarrage WordPress de RepOtz pour LocalWP. Ce dépôt **n'est pas** un site WordPress : c'est la source de vérité (configuration, scripts, procédures) qui pilote le site LocalWP `wp-starter`, lequel est ensuite figé en **blueprint** LocalWP pour créer les sites clients.
 
-Langue de travail : français (registre québécois), termes techniques en anglais acceptés. Réponses courtes, orientées décision.
+Langue de travail : français (registre québécois), termes techniques en anglais acceptés. Exception : la documentation publique (`README.md`, `HELP.md`, `MAINTENANCE.md`, `.env.example`) est en anglais. Réponses courtes, orientées décision.
 
 ## Où tu es
 
@@ -12,6 +12,7 @@ Langue de travail : français (registre québécois), termes techniques en angla
 └── starter/           ← CE DÉPÔT (git clone https://github.com/hdouanla/wp-starter.git)
     ├── CLAUDE.md
     ├── README.md      installation et création de sites (public)
+    ├── HELP.md        dépannage, contenu du starter, scripts (public)
     ├── MAINTENANCE.md mises à jour, versions, blueprint, proposer une PR
     ├── config/        plugins.json (lock des extensions) · stack.json (cœur, thème, env) · settings.json (réglages) · snippets/ · client/ (CLAUDE.md posé à la racine des sites clients)
     ├── scripts/       install.sh · check-updates.sh · update.sh · verify.sh · snapshot.sh · new-site.sh · setup-skills.sh · package.sh · php/
@@ -21,7 +22,7 @@ Langue de travail : français (registre québécois), termes techniques en angla
     └── CHANGELOG.md
 ```
 
-Les scripts localisent le WordPress automatiquement (`../app/public`, ou `WP_PATH` dans `.env`). Lance-les toujours depuis la racine du dépôt : `scripts/<nom>.sh`. Ils supposent le « Open site shell » de LocalWP (`wp` et `php` dans le PATH) et redonnent eux-mêmes la priorité au PHP de LocalWP si le `~/.zshrc` en remet un autre devant (Herd, Homebrew). Pour une commande `wp` lancée directement, vérifie d'abord `php -v` : voir « Dépannage » dans le README.
+Les scripts localisent le WordPress automatiquement (`../app/public`, ou `WP_PATH` dans `.env`). Lance-les toujours depuis la racine du dépôt : `scripts/<nom>.sh`. Ils supposent le « Open site shell » de LocalWP (`wp` et `php` dans le PATH) et redonnent eux-mêmes la priorité au PHP de LocalWP si le `~/.zshrc` en remet un autre devant (Herd, Homebrew). Pour une commande `wp` lancée directement, vérifie d'abord `php -v` : voir `HELP.md`.
 
 ## Procédures (slash commands)
 

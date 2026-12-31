@@ -1,172 +1,109 @@
 # wp-starter
 
-Un point de départ WordPress prêt à l'emploi pour [LocalWP](https://localwp.com), par **RepOtz**.
+A ready-to-use WordPress starting point for [LocalWP](https://localwp.com), by **RepOtz**.
 
-> **Mac** : testé. **Windows et Linux** : pas encore testés. Si une étape bloque, [signalez-le](https://github.com/hdouanla/wp-starter/issues) en précisant votre système et le message affiché.
+> **Mac**: tested. **Windows and Linux**: not tested yet. If a step fails, [let us know](https://github.com/hdouanla/wp-starter/issues), with your system and the message you see.
 
-Vous installez le starter **une seule fois** sur votre ordinateur. Vous en faites ensuite un modèle, que LocalWP appelle un **blueprint**. Chaque nouveau site client part de ce modèle, avec les extensions et les réglages déjà en place.
+You install the starter **only once** on your computer. You then turn it into a template, which LocalWP calls a **blueprint**. Every new client site starts from that template, with the plugins and settings already in place.
 
-| Je veux… | Aller à |
+| I want to… | Go to |
 |---|---|
-| Installer le starter pour la première fois | [1. Installer le starter](#1-installer-le-starter-une-seule-fois) |
-| Créer un site pour un client | [2. Créer un site client](#2-créer-un-site-client) |
-| Mettre un site client en ligne | [3. Avant la mise en ligne](#3-avant-la-mise-en-ligne) |
-| Passer à une nouvelle version du starter | [Mises à jour](#mises-à-jour) |
-| Régler un problème | [Dépannage](#dépannage) |
+| Install the starter for the first time | [1. Install the starter](#1-install-the-starter-only-once) |
+| Create a site for a client | [2. Create a client site](#2-create-a-client-site) |
+| Put a client site online | [3. Before going live](#3-before-going-live) |
+| Move to a new version of the starter | [Updates](#updates) |
+| Fix a problem | [Help and troubleshooting](HELP.md) |
 
-## 1. Installer le starter (une seule fois)
+**The installed site is in Canadian French.** This guide gives the WordPress menu names in English, with the French label in parentheses. The script messages are also in French.
 
-Aucune commande à taper : tout se fait dans LocalWP et WordPress.
+## 1. Install the starter (only once)
 
-### Avant de commencer
+No commands to type: everything happens in LocalWP and WordPress.
 
-- [ ] [LocalWP](https://localwp.com) installé.
-- [ ] Le package **`wp-starter-….zip`**, dans la section *Assets* de la [dernière version](https://github.com/hdouanla/wp-starter/releases/latest). Ne pas prendre « Source code ».
-- [ ] Le zip d'**Elementor Pro** (payant), téléchargé depuis [votre compte Elementor](https://my.elementor.com/subscriptions/), et sa licence.
+### Before you start
 
-Ne décompressez pas les zips. Sur Mac, Safari peut le faire tout seul : dans ce cas, décochez Safari → Réglages → Général → « Ouvrir automatiquement les fichiers “fiables” », puis téléchargez-les de nouveau.
+- [ ] [LocalWP](https://localwp.com) installed.
+- [ ] The **`wp-starter-….zip`** package, downloaded from the [**Releases**](https://github.com/hdouanla/wp-starter/releases/latest) section of this GitHub page (right-hand column). Do not take "Source code".
+- [ ] The **Elementor Pro** zip (paid), downloaded from [your Elementor account](https://my.elementor.com/subscriptions/), and its license.
 
-### Étape 1 : importer le package
+Do not unzip the files. On a Mac, Safari may do it by itself: if so, uncheck Safari → Settings → General → "Open 'safe' files after downloading", then download them again.
 
-1. Glisser `wp-starter-….zip` dans la fenêtre de LocalWP.
-2. Nommer le site exactement **`wp-starter`**, garder les réglages proposés et terminer l'importation.
+### Step 1: import the package
 
-### Étape 2 : ajouter Elementor Pro
+1. Drag `wp-starter-….zip` into the LocalWP window.
+2. Name the site exactly **`wp-starter`**, keep the suggested settings and finish the import.
 
-Le package contient déjà **Elementor**, la version gratuite. **Elementor Pro** s'ajoute par-dessus : gardez les deux.
+### Step 2: add Elementor Pro
 
-1. Dans LocalWP, démarrer le site, puis cliquer sur ***WP Admin***. Vous êtes connecté avec le compte `repotzadmin`, sans mot de passe.
-2. **Extensions → Ajouter → Téléverser une extension** : choisir le zip d'Elementor Pro, l'installer et l'activer.
-3. **Elementor → Licence** : activer votre licence.
+The package already includes **Elementor**, the free version. **Elementor Pro** is added on top of it: keep both.
 
-### Étape 3 : enregistrer le modèle
+1. In LocalWP, start the site, then click ***WP Admin***. You are logged in as `repotzadmin`, without a password.
+2. **Plugins → Add Plugin → Upload Plugin** (*Extensions → Ajouter → Téléverser une extension*): choose the Elementor Pro zip, install it and activate it.
+3. **Elementor → License** (*Licence*): activate your license.
 
-Dans LocalWP, menu du site `wp-starter` (⋯ ou clic droit) → ***Save as Blueprint*** → nom : `wp-starter`, suivi du numéro de version du package.
+### Step 3: save the template
 
-**Le starter est prêt.** Gardez le site `wp-starter` et son dossier : ils servent à créer les sites clients.
+In LocalWP, open the menu of the `wp-starter` site (⋯ or right-click) → ***Save as Blueprint*** → name: `wp-starter`, followed by the version number of the package.
 
-## 2. Créer un site client
+**The starter is ready.** Keep the `wp-starter` site and its folder: they are used to create client sites.
 
-### Étape 1 : créer le site
+## 2. Create a client site
 
-Dans LocalWP : *Create a new site* → *Create from a Blueprint* → choisir `wp-starter` → donner un nom au site.
+### Step 1: create the site
 
-### Étape 2 : le personnaliser
+In LocalWP: *Create a new site* → *Create from a Blueprint* → choose `wp-starter` → give the site a name.
 
-**Sous Windows, une seule fois :** installer [Git for Windows](https://git-scm.com/downloads/win) dans le dossier proposé, redémarrer LocalWP, puis choisir **Git Bash** comme terminal dans ses préférences. La commande ne fonctionne ni dans l'invite de commandes ni dans PowerShell.
+### Step 2: personalize it
 
-Dans LocalWP, cliquer sur ***Open site shell*** du **nouveau** site (pas celui de `wp-starter`). Un terminal s'ouvre : y coller cette commande, avec le nom et le courriel du client :
+**On Windows, only once:** install [Git for Windows](https://git-scm.com/downloads/win) in the suggested folder, restart LocalWP, then choose **Git Bash** as the terminal in its preferences. The command works neither in Command Prompt nor in PowerShell.
+
+In LocalWP, click ***Open site shell*** on the **new** site (not on `wp-starter`). A terminal opens: paste this command into it, with the client's name and email:
 
 ```bash
-bash ~/Local\ Sites/wp-starter/starter/scripts/new-site.sh --name "Nom du client" --email contact@client.com
+bash ~/Local\ Sites/wp-starter/starter/scripts/new-site.sh --name "Client name" --email contact@client.com
 ```
 
-Le script renouvelle les clés de sécurité et affiche un **mot de passe** pour `repotzadmin`, propre à ce site. **Notez-le tout de suite : il n'est affiché qu'une fois.**
+The script renews the security keys and shows a **password** for `repotzadmin`, unique to this site. **Write it down right away: it is shown only once.**
 
-### Étape 3 : réactiver Elementor Pro
+### Step 3: reactivate Elementor Pro
 
-Dans wp-admin, le message ***License mismatch*** est normal : la licence copiée est liée à l'adresse du starter. Cliquer sur le bouton de ce message, ou passer par **Elementor → Licence**.
+In wp-admin, the ***License mismatch*** message is normal: the copied license is tied to the starter's address. Click the button in that message, or go to **Elementor → License** (*Licence*).
 
-Ne pas le faire sur un simple site de test : la licence peut limiter le nombre de sites.
+Do not do this on a simple test site: the license may limit the number of sites.
 
-### Étape 4 : construire le site
+### Step 4: build the site
 
-- **Langues** : lancer l'assistant de Polylang si le site est bilingue.
-- **SEO** : faire la première configuration de Yoast. Son alerte sur les robots bloqués est normale jusqu'à la mise en ligne.
-- **Données structurées** : compléter `config/snippets/hfcm-jsonld-organisation.html`, puis coller le résultat dans HFCM.
-- **Maquettes** : les intégrer avec Novamira.
+- **Languages**: run the Polylang setup wizard if the site is bilingual.
+- **SEO**: complete the Yoast first-time configuration. Its warning about blocked robots is normal until the site goes live.
+- **Structured data**: fill in `config/snippets/hfcm-jsonld-organisation.html`, then paste the result into HFCM.
+- **Designs**: build them with Novamira.
 
-## 3. Avant la mise en ligne
+## 3. Before going live
 
-Une fois les tests terminés :
+Once testing is finished:
 
-1. **Autoriser les moteurs de recherche** : Réglages → Lecture, décocher la case qui demande aux moteurs de recherche de ne pas indexer le site.
-2. **Cacher la page de connexion** avec WPS Hide Login, déjà installée mais inactive pour ne pas gêner les tests :
-   - Extensions → activer **WPS Hide Login**.
-   - Réglages → Général, tout en bas : remplacer `login` par une adresse propre au client, difficile à deviner, puis enregistrer.
-   - Noter cette adresse et la transmettre au client.
-   - L'essayer en navigation privée **avant** de se déconnecter. L'ancienne adresse mène alors à une page 404 : c'est voulu.
-3. **Vérifier la licence Elementor Pro** après le passage à l'adresse finale : la réactiver si *License mismatch* réapparaît.
+1. **Allow search engines**: Settings → Reading (*Réglages → Lecture*), uncheck the box that asks search engines not to index the site.
+2. **Hide the login page** with WPS Hide Login, already installed but inactive so that it does not get in the way of testing:
+   - Plugins (*Extensions*) → activate **WPS Hide Login**.
+   - Settings → General (*Réglages → Général*), at the very bottom: replace `login` with an address unique to this client and hard to guess, then save.
+   - Write this address down and give it to the client.
+   - Try it in a private window **before** logging out. The old address then leads to a 404 page: this is intended.
+3. **Check the Elementor Pro license** after moving to the final address: reactivate it if *License mismatch* comes back.
 
-## Mises à jour
+## Updates
 
-**Ne mettez pas à jour le site `wp-starter` vous-même.** RepOtz vérifie les nouvelles versions, puis publie un nouveau package. Si wp-admin annonce des mises à jour sur ce site, c'est normal.
+**Do not update the `wp-starter` site yourself.** RepOtz checks the new versions, then publishes a new package. If wp-admin announces updates on this site, that is normal.
 
-Pour passer à une nouvelle version du starter :
+To move to a new version of the starter:
 
-1. Supprimer le site `wp-starter` dans LocalWP.
-2. Refaire la [partie 1](#1-installer-le-starter-une-seule-fois) avec le nouveau package et un zip d'Elementor Pro à jour.
-3. Tester un site créé avec le nouveau blueprint, puis supprimer l'ancien blueprint.
+1. Delete the `wp-starter` site in LocalWP.
+2. Repeat [part 1](#1-install-the-starter-only-once) with the new package and an up-to-date Elementor Pro zip.
+3. Test a site created with the new blueprint, then delete the old blueprint.
 
-**Vos sites clients ne changent pas.** Ils se mettent à jour séparément, comme n'importe quel site WordPress.
+**Your client sites do not change.** They are updated separately, like any WordPress site.
 
-## Dépannage
+## Need help?
 
-| Message ou problème | Solution |
-|---|---|
-| LocalWP refuse d'importer le zip | Vérifier que c'est bien `wp-starter-….zip` et non « Source code », et qu'il n'a pas été décompressé. |
-| Le menu *Licence* d'Elementor est absent | Elementor Pro n'est pas installé : le package ne contient que la version gratuite. Refaire l'étape 2 de l'installation. |
-| `Commande requise introuvable : wp` | Vous êtes dans un terminal ordinaire. Utiliser *Open site shell* dans LocalWP. |
-| Windows : `'scripts' n'est pas reconnu…`, ou `cp` et `~` ne fonctionnent pas | Ce n'est pas Git Bash. Le choisir comme terminal dans les préférences de LocalWP, puis rouvrir *Open site shell*. |
-| Windows : LocalWP ne propose pas Git Bash | Réinstaller Git for Windows dans son dossier par défaut (`C:\Program Files\Git`), puis redémarrer LocalWP. |
-| `no such file or directory: scripts/…` | Revenir dans le bon dossier : `cd ~/Local\ Sites/wp-starter/starter` |
-| `HTTP injoignable` | Le site est arrêté : le démarrer dans LocalWP (*Start site*). |
-| `/wp-admin/` mène à une page 404 | WPS Hide Login est active. Passer par l'adresse choisie (`/login/` par défaut). Adresse oubliée : `wp option get whl_page`, ou `wp plugin deactivate wps-hide-login` pour revenir à la connexion habituelle. |
-| Le bouton *WP Admin* ne connecte pas | Choisir `repotzadmin` dans *One-click admin*, dans LocalWP. |
-| Mot de passe `repotzadmin` perdu | Dans le shell du site : `wp user update repotzadmin --prompt=user_pass` |
-| `PHP affiche des messages parasites`, `Failed loading … opcache.so`, `Xdebug requires Zend Engine API`, `Module "imagick" is already loaded` | Un autre PHP (Herd, Homebrew) passe avant celui de LocalWP : voir ci-dessous. |
-
-### Un autre PHP prend la place de celui de LocalWP
-
-Fermer la fenêtre, puis rouvrir *Open site shell* : c'est nécessaire aussi après un changement de version de PHP dans LocalWP. Les scripts choisissent normalement le bon PHP eux-mêmes.
-
-Pour une commande `wp` tapée à la main **sur Mac**, lister les versions installées, puis mettre celle du site en premier :
-
-```bash
-ls ~/Library/Application\ Support/Local/lightning-services | grep php
-export PATH="$HOME/Library/Application Support/Local/lightning-services/<dossier php>/bin/darwin-arm64/bin:$PATH"
-php -v
-```
-
-Remplacer `<dossier php>` par le nom affiché, par exemple `php-8.2.29+0`. Sur un Mac Intel, le dossier `darwin-arm64` porte un autre nom. Inutile de désinstaller Herd.
-
-## Référence
-
-### Contenu du starter
-
-| Composant | Détail |
-|-----------|--------|
-| WordPress | français du Canada (`fr_CA`), fuseau de Toronto |
-| Thème | Hello Elementor, avec Twenty Twenty-Five en secours |
-| Extensions actives | Elementor, Elementor Pro, Yoast SEO, Header Footer Code Manager (HFCM), Polylang, Connect Polylang for Elementor, Classic Editor, Disable Comments, Site Offline, WPvivid Backup, Novamira |
-| Extension inactive | WPS Hide Login, à activer avant la mise en ligne |
-| Réglages | permaliens `/%postname%/`, commentaires fermés, site non indexé, contenu d'exemple supprimé, Elementor sans couleurs ni polices par défaut, upload SVG autorisé |
-| Compte | `repotzadmin`, avec un mot de passe généré ; barre d'outils masquée sur le site |
-| Contenu | aucun : pages, menus et langues se font sur chaque site |
-
-Les versions exactes sont dans `config/plugins.json` et `config/stack.json`, les réglages dans `config/settings.json`.
-
-### Scripts
-
-| Script | Rôle |
-|--------|------|
-| `scripts/verify.sh [--quick]` | Contrôle le site sans rien modifier. `--quick` : saute le contrôle des fichiers de WordPress. |
-| `scripts/new-site.sh --name … [--email …] [--locale …] [--path …]` | Personnalise un site client. Refuse de s'exécuter sur `wp-starter`. |
-| `scripts/new-site.sh --claude-only [--path …]` | Ajoute seulement les outils Claude Code à un site existant, sans toucher à WordPress. |
-
-`new-site.sh` change aussi le nom du site, renouvelle les clés de sécurité, signale les autres administrateurs, vide les caches, déconnecte les anciennes sessions, rétablit les mises à jour automatiques de WordPress et retire `.env` et `.git` de la copie du starter héritée du blueprint.
-
-Si votre WordPress est ailleurs que dans `~/Local Sites/wp-starter/app/public`, indiquer son chemin avec `WP_PATH` dans `.env`.
-
-### Avec Claude Code (facultatif)
-
-Les scripts fonctionnent seuls. Si vous utilisez [Claude Code](https://claude.com/claude-code), lancez `claude` depuis le dossier `starter` :
-
-- `/verify` : contrôle le site et propose les corrections ;
-- `/new-site` : personnalise un site client.
-
-Chaque site client reçoit aussi un fichier `CLAUDE.md` et des skills WordPress, pour travailler dessus avec Claude Code.
-
-## Contribuer
-
-Une correction ou une amélioration à proposer ? Voir « Proposer un changement » dans [`MAINTENANCE.md`](MAINTENANCE.md), qui décrit aussi la maintenance du starter.
+- **An error message, a 404 page, a lost password**: see [`HELP.md`](HELP.md).
+- **The exact contents of the starter, and the scripts**: see [`HELP.md`](HELP.md#reference).
+- **Suggesting a fix or maintaining the starter**: see [`MAINTENANCE.md`](MAINTENANCE.md).
